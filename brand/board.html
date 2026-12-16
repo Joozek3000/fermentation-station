@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fermentation Station: labels and campaign, first draft</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1A0B10;font:400 18px/1.5 Figtree,sans-serif;width:1680px}
+section{padding:48px 56px}
+h1,h2{font:900 64px/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:0 0 10px}
+p{margin:0 0 28px;max-width:70ch}
+.row{display:grid;gap:24px;grid-template-columns:repeat(6,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+svg{display:block;width:100%;height:auto}
+</style></head><body>
+<section id="jars"><h1>One jar, one lid, six labels</h1><p>The same straight glass jar and white lid for every ferment. Kombucha stays a bottle, with the same white cap and label.</p><div class="row" data-jars></div></section>
+<section id="labels"><h2>One bubble for every day in the jar</h2><p>Count them: kimchi and carrots 7, kombucha and pickles 10, beets 14, kraut 21.</p><div class="row three" data-labels></div></section>
+<section id="ads"><h2>It’s supposed to do that.</h2><p>Every odd thing a living jar does is proof that it is working. Concept ads, 1080 × 1350. Drawn jars stand in for the photos.</p><div class="row three" data-ads></div></section>
+<script>
+const F=[
+ {k:'kimchi',n:'KIMCHI',d:7,c:'#D7261E',on:'#fff',in:'#B5341C',bg:'#F8C9CB',i:'Napa cabbage, chili, garlic, ginger',h:['It hissed','at me.']},
+ {k:'carrots',n:'CARROTS',d:7,c:'#F26B1D',on:'#1A0B10',in:'#F08A2C',bg:'#FBD3B8',i:'Carrot sticks, ginger, sea salt',h:['My carrots','are fizzing.']},
+ {k:'kombucha',n:'KOMBUCHA',d:10,c:'#F2B705',on:'#1A0B10',in:'#D9982B',bg:'#FBF0AE',i:'Black tea, sugar, patience',h:['Something is','growing in it.'],b:1},
+ {k:'kraut',n:'KRAUT',d:21,c:'#BFD130',on:'#1A0B10',in:'#DDD79A',bg:'#D3E8C8',i:'Green cabbage, sea salt',h:['It sat there','for 21 days.']},
+ {k:'pickles',n:'PICKLES',d:10,c:'#1F5C3A',on:'#fff',in:'#7E8C2E',bg:'#B5E2DC',i:'Small cucumbers, dill, garlic',h:['The brine','went cloudy.']},
+ {k:'beets',n:'BEETS',d:14,c:'#7A1035',on:'#fff',in:'#5E0A2B',bg:'#E6CDE8',i:'Sliced beets, caraway, sea salt',h:['It turned','everything pink.']}];
+const ink='#1A0B10',cx=document.createElement('canvas').getContext('2d');
+const rng=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9E3779B9|0)>>>0)/4294967296;
+/* exactly one bubble per day, none touching */
+function bubbles(f,x0,y0,x1,y1,seed){const r=rng(seed),out=[];let big=f.d>14?10:13,t=0;
+ while(out.length<f.d&&t++<20000){const R=3.2+r()*(big-3.2)*(t>4000?.4:1),x=x0+R+r()*(x1-x0-2*R),y=y0+R+r()*(y1-y0-2*R);
+  if(out.every(b=>Math.hypot(b[0]-x,b[1]-y)>b[2]+R+2.2))out.push([x,y,R])}
+ if(out.length!==f.d)document.title='BUBBLE COUNT WRONG '+f.k;
+ return out.map(([x,y,R])=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f.on}"/><path d="M${x-R*.55} ${y-R*.1}A${R*.6} ${R*.6} 0 0 1 ${x-R*.05} ${y-R*.58}" fill="none" stroke="${f.c}" stroke-width="${Math.max(.9,R*.17)}" stroke-linecap="round"/>`).join('')}
+/* letters jostled by the fizz, as in the logo */
+function word(f,x,y,W,H){cx.font='900 100px "Big Shoulders Display"';const L=[...f.n],w=L.map(c=>cx.measureText(c).width),cap=cx.measureText('H').actualBoundingBoxAscent;
+ const s=Math.min(W/w.reduce((a,b)=>a+b),(H-8)/cap),tot=w.reduce((a,b)=>a+b)*s;let at=x+(W-tot)/2;const J=[0,-5,-1,-6,0,-4,-1,-5],A=[-3,2,-2,3,-2,3,-3,2];
+ return L.map((c,i)=>{const m=at+w[i]*s/2;at+=w[i]*s;return `<text transform="translate(${m} ${y+H+J[i]}) rotate(${A[i]})" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="${100*s}" fill="${f.on}">${c}</text>`}).join('')}
+const logo=(x,y,w,on)=>`<image href="../images/logo-lockup.webp" x="${x}" y="${y}" width="${w}" height="${w*112/230}" style="filter:brightness(0)${on==='#fff'?' invert(1)':''}"/>`;
+const label=(f,i)=>`<rect width="220" height="180" rx="3" fill="${f.c}"/>${logo(10,10,62,f.on)}${bubbles(f,82,8,212,84,11+i*7)}${word(f,10,86,200,68)}
+ <text x="11" y="171" font-family="Figtree" font-weight="700" font-size="7.6" fill="${f.on}">${f.i}</text><text x="209" y="171" text-anchor="end" font-family="Figtree" font-weight="700" font-size="7.6" fill="${f.on}">${f.d} days</text>`;
+function jar(f,i){const lid=(x,w,y,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" stroke="${ink}" stroke-width="4"/>`+Array.from({length:Math.floor(w/16)-1},(_,k)=>`<path d="M${x+16+k*16} ${y+h*.45}v${h*.35}" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`).join('');
+ const body=f.b?'M122 70V112C122 150 62 150 62 200V452Q62 474 84 474H216Q238 474 238 452V200C238 150 178 150 178 112V70Z':'M62 128Q34 138 34 168V444Q34 474 64 474H236Q266 474 266 444V168Q266 138 238 128Z';
+ const id='c'+f.k+i+Math.random().toString(36).slice(2,6);
+ const sc=f.b?176/220:232/220,lx=f.b?62:34,ly=f.b?262:222;
+ return `<clipPath id="${id}"><path d="${body}"/></clipPath><path d="${body}" fill="#ffffffaa"/><g clip-path="url(#${id})"><rect y="${f.b?160:166}" width="300" height="330" fill="${f.in}"/></g><g transform="translate(${lx} ${ly}) scale(${sc})">${label(f,i)}</g><path d="${body}" fill="none" stroke="${ink}" stroke-width="5"/>${f.b?lid(114,72,36,36):lid(50,200,84,44)}`}
+document.fonts.load('900 100px "Big Shoulders Display"').then(()=>document.fonts.load('700 10px Figtree')).then(()=>{
+ const put=(s,h)=>document.querySelector(s).innerHTML=h;
+ put('[data-jars]',F.map((f,i)=>`<svg viewBox="0 0 300 510" style="background:${f.bg}">${jar(f,i)}</svg>`).join(''));
+ put('[data-labels]',F.map((f,i)=>`<svg viewBox="0 0 220 180">${label(f,i)}</svg>`).join(''));
+ put('[data-ads]',F.map((f,i)=>{cx.font='900 100px "Big Shoulders Display"';const up=f.h.map(s=>s.toUpperCase()),fs=Math.min(190,...up.map(s=>96000/cx.measureText(s).width));
+  return `<svg viewBox="0 0 1080 1350"><rect width="1080" height="1350" fill="${f.c}"/>${up.map((s,k)=>`<text x="60" y="${60+fs*.82+k*fs*.88}" font-family="Big Shoulders Display" font-weight="900" font-size="${fs}" fill="${f.on}">${s}</text>`).join('')}
+  <g transform="translate(470 ${470}) rotate(6 280 400) scale(1.72)">${jar(f,i+10)}</g>
+  <text x="60" y="1060" font-family="Figtree" font-weight="700" font-size="72" fill="${f.on}"><tspan x="60">It’s supposed</tspan><tspan x="60" dy="76">to do that.</tspan></text>${logo(60,1216,150,f.on)}</svg>`}).join(''));
+ document.body.dataset.ready='1'});
+</script></body></html>

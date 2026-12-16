@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fermentation Station</title>
+<meta name="description" content="Six ferments, packed by hand and shipped cold: kimchi, ginger carrots, kombucha, sauerkraut, dill pickles and beet kvas, plus Saturday workshops. A made-up shop, built for fun.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<!-- Link previews (WhatsApp, Slack, social). Once the site has an address, make og:image a full URL, e.g. https://your-domain/images/og-image.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fermentation Station">
+<meta property="og:title" content="Fermentation Station: still bubbling">
+<meta property="og:description" content="Six ferments, packed by hand and shipped cold, plus Saturday workshops. A made-up shop, built for fun.">
+<meta property="og:image" content="images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Fermentation Station logo beside six ferments with faces on their labels: kimchi, carrots, kombucha, kraut, pickles and kvas.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" id="favicon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-flavor="kimchi">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__logo" href="#main" aria-label="Fermentation Station, back to the top"><img src="images/logo-lockup.webp" alt="" width="230" height="112"></a>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#counter">The counter</a></li>
+      <li><a href="#waits">Waiting times</a></li>
+      <li><a href="#workshops">Workshops</a></li>
+      <li><a href="#sampler">Sampler</a></li>
+    </ul>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu>Menu</button>
+    <button class="nav__basket" type="button" aria-label="Open basket, 0 items" data-open-basket>
+      <span class="nav__basket-label">Basket</span>
+      <span class="nav__count" data-count>0</span>
+    </button>
+  </nav>
+  <div class="nav__stripe" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title" class="hero__title">Still bubbling.</h1>
+      <div class="hero__row">
+        <p class="hero__lede">Six ferments, packed by hand and shipped cold. Pick one off the counter.</p>
+        <button class="btn btn--line quiz-open" type="button" data-open-quiz>Which ferment are you?</button>
+      </div>
+    </div>
+    <ul class="counter" id="counter" aria-label="The counter, six ferments">
+      <li class="f-kimchi"><a href="#kimchi"><img src="images/hero-kimchi-448.webp" srcset="images/hero-kimchi-448.webp 448w, images/hero-kimchi-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Kimchi</span><span class="counter__price">$9</span></span></a></li>
+      <li class="f-carrots"><a href="#carrots"><img src="images/hero-carrots-448.webp" srcset="images/hero-carrots-448.webp 448w, images/hero-carrots-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Carrots</span><span class="counter__price">$8</span></span></a></li>
+      <li class="f-kombucha"><a href="#kombucha"><img src="images/hero-kombucha-448.webp" srcset="images/hero-kombucha-448.webp 448w, images/hero-kombucha-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Kombucha</span><span class="counter__price">$6</span></span></a></li>
+      <li class="f-kraut"><a href="#kraut"><img src="images/hero-kraut-448.webp" srcset="images/hero-kraut-448.webp 448w, images/hero-kraut-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Kraut</span><span class="counter__price">$8</span></span></a></li>
+      <li class="f-pickles"><a href="#pickles"><img src="images/hero-pickles-448.webp" srcset="images/hero-pickles-448.webp 448w, images/hero-pickles-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Pickles</span><span class="counter__price">$8</span></span></a></li>
+      <li class="f-kvas"><a href="#kvas"><img src="images/hero-kvas-448.webp" srcset="images/hero-kvas-448.webp 448w, images/hero-kvas-800.webp 800w" sizes="(min-width: 48rem) 17vw, 44vw" width="800" height="1000" alt=""><span class="counter__tag"><span class="counter__name">Kvas</span><span class="counter__price">$9</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="band f-kimchi" id="kimchi" data-band="kimchi" aria-labelledby="kimchi-title">
+    <figure class="band__photo"><img src="images/kimchi-896.webp" srcset="images/kimchi-448.webp 448w, images/kimchi-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass jar of kimchi with a white lid. The red label has a shouting face and the word Kimchi in bubble letters." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">7 days in the jar</p>
+      <h2 class="band__name" id="kimchi-title"><span class="band__word">Kimchi</span></h2>
+      <p class="band__line">Napa cabbage, chili, garlic and ginger. Bold, a little loud and good at parties.</p>
+      <p class="band__good"><span>Good with</span> fried rice, a fried egg, noodle soup and grilled cheese.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$9</span> <span class="price__unit">a jar</span></p>
+        <button class="btn btn--ink" type="button" data-add="kimchi" data-name="Kimchi" data-price="9" aria-label="Add Kimchi to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flip f-carrots" id="carrots" data-band="carrots" aria-labelledby="carrots-title">
+    <figure class="band__photo"><img src="images/carrots-896.webp" srcset="images/carrots-448.webp 448w, images/carrots-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass jar of carrot sticks and ginger with a white lid. The orange label has a big grinning face." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">7 days in the jar</p>
+      <h2 class="band__name" id="carrots-title"><span class="band__pre">Ginger</span> <span class="band__word">carrots</span></h2>
+      <p class="band__line">Carrot sticks, ginger and sea salt. Bright, crunchy and easy to like.</p>
+      <p class="band__good"><span>Good with</span> grain bowls, tacos and a cheese board.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$8</span> <span class="price__unit">a jar</span></p>
+        <button class="btn btn--ink" type="button" data-add="carrots" data-name="Ginger carrots" data-price="8" aria-label="Add Ginger carrots to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band f-kombucha" id="kombucha" data-band="kombucha" aria-labelledby="kombucha-title">
+    <figure class="band__photo"><img src="images/kombucha-896.webp" srcset="images/kombucha-448.webp 448w, images/kombucha-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass bottle of golden kombucha with a white cap. The blue label has a blissful face blowing a bubble." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">10 days in the bottle</p>
+      <h2 class="band__name" id="kombucha-title"><span class="band__pre">Golden</span> <span class="band__word">kombucha</span></h2>
+      <p class="band__line">Black tea, a little sugar, a lot of patience. Fizzy, calm and always up for a chat.</p>
+      <p class="band__good"><span>Good with</span> lots of ice and a slice of lemon, or straight from the fridge.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$6</span> <span class="price__unit">a bottle</span></p>
+        <button class="btn btn--ink" type="button" data-add="kombucha" data-name="Golden kombucha" data-price="6" aria-label="Add Golden kombucha to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flip f-kraut" id="kraut" data-band="kraut" aria-labelledby="kraut-title">
+    <figure class="band__photo"><img src="images/kraut-896.webp" srcset="images/kraut-448.webp 448w, images/kraut-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass jar of sauerkraut with a white lid. The lime green label has a tired, unimpressed face." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">21 days in the jar</p>
+      <h2 class="band__name" id="kraut-title"><span class="band__word">Sauerkraut</span></h2>
+      <p class="band__line">Green cabbage and sea salt, nothing else. Patient, classic and better with time.</p>
+      <p class="band__good"><span>Good with</span> sausages, rye bread, boiled potatoes and pierogi.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$8</span> <span class="price__unit">a jar</span></p>
+        <button class="btn btn--ink" type="button" data-add="kraut" data-name="Sauerkraut" data-price="8" aria-label="Add Sauerkraut to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band f-pickles" id="pickles" data-band="pickles" aria-labelledby="pickles-title">
+    <figure class="band__photo"><img src="images/pickles-896.webp" srcset="images/pickles-448.webp 448w, images/pickles-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass jar of pickles with dill and garlic and a white lid. The dark green label has a winking, sour face." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">10 days in the jar</p>
+      <h2 class="band__name" id="pickles-title"><span class="band__pre">Dill</span> <span class="band__word">pickles</span></h2>
+      <p class="band__line">Small cucumbers, dill and garlic. Snappy, sharp and gone in a minute.</p>
+      <p class="band__good"><span>Good with</span> sandwiches, burgers and potato salad.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$8</span> <span class="price__unit">a jar</span></p>
+        <button class="btn btn--ink" type="button" data-add="pickles" data-name="Dill pickles" data-price="8" aria-label="Add Dill pickles to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--flip f-kvas" id="kvas" data-band="kvas" aria-labelledby="kvas-title">
+    <figure class="band__photo"><img src="images/kvas-896.webp" srcset="images/kvas-448.webp 448w, images/kvas-896.webp 896w" sizes="(min-width: 48rem) 50vw, 100vw" width="896" height="1120" alt="A glass jar of beet kvas with a white lid, with beet slices in dark red brine. The wine red label has a dramatic face shedding one tear." loading="lazy"></figure>
+    <div class="band__body">
+      <p class="band__days">14 days in the jar</p>
+      <h2 class="band__name" id="kvas-title"><span class="band__pre">Beet</span> <span class="band__word">kvas</span></h2>
+      <p class="band__line">Beets, caraway and sea salt in a deep red brine you can drink. Dramatic and secretly sweet.</p>
+      <p class="band__good"><span>Good with</span> borscht, goat cheese and lentils, or straight from a small glass.</p>
+      <div class="price">
+        <p class="price__amount"><span class="price__num">$9</span> <span class="price__unit">a jar</span></p>
+        <button class="btn btn--ink" type="button" data-add="kvas" data-name="Beet kvas" data-price="9" aria-label="Add Beet kvas to basket">Add to basket</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="maker" id="maker" aria-labelledby="maker-title">
+    <div class="wrap maker__grid">
+      <figure class="maker__photo"><img src="images/maker-896.webp" srcset="images/maker-448.webp 448w, images/maker-896.webp 896w" sizes="(min-width: 60rem) 40vw, 92vw" width="896" height="1120" alt="Two hands in a striped apron packing kimchi into a glass jar on a worn wooden bench, with a bowl of kimchi, a dish of salt and two filled jars beside it." loading="lazy"></figure>
+      <div class="maker__copy">
+        <h2 class="section-title" id="maker-title">Packed by hand</h2>
+        <p class="maker__lede">Every jar is chopped, salted and packed in one small kitchen, a few dozen at a time. Each batch gets tasted before it goes in the fridge, and a batch that isn’t ready waits a little longer.</p>
+        <p class="maker__lede">No factory, no vinegar shortcut, no heat. Just vegetables, salt and patience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="waits" id="waits" aria-labelledby="waits-title">
+    <div class="wrap waits__grid">
+      <div class="waits__head">
+        <h2 class="section-title" id="waits-title">Only the wait changes</h2>
+        <p class="waits__lede">Chop, salt, pack, wait, chill. Vegetables, sea salt, water and time. No vinegar and no heat, so the cultures stay alive.</p>
+        <figure class="waits__photo"><img src="images/ingredients-1248.webp" srcset="images/ingredients-624.webp 624w, images/ingredients-1248.webp 1248w" sizes="(min-width: 60rem) 36vw, 92vw" width="1248" height="832" alt="Cabbage, carrots, cucumbers, a beet, ginger, garlic and chili peppers laid out on a pink table." loading="lazy"></figure>
+      </div>
+      <ul class="bars" aria-label="Days each ferment waits before it ships">
+        <li class="f-kimchi" style="--d: 7"><span class="bars__name">Kimchi</span><span class="bars__days">7 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+        <li class="f-carrots" style="--d: 7"><span class="bars__name">Ginger carrots</span><span class="bars__days">7 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+        <li class="f-kombucha" style="--d: 10"><span class="bars__name">Golden kombucha</span><span class="bars__days">10 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+        <li class="f-pickles" style="--d: 10"><span class="bars__name">Dill pickles</span><span class="bars__days">10 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+        <li class="f-kvas" style="--d: 14"><span class="bars__name">Beet kvas</span><span class="bars__days">14 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+        <li class="f-kraut" style="--d: 21"><span class="bars__name">Sauerkraut</span><span class="bars__days">21 days</span><span class="bars__track" aria-hidden="true"><span class="bars__fill"></span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="workshops" id="workshops" aria-labelledby="workshops-title">
+    <div class="wrap">
+      <div class="workshops__head">
+        <div>
+          <h2 class="section-title" id="workshops-title">Pack your own jar on a Saturday</h2>
+          <p class="workshops__lede">One class each Saturday of the month, 10:00 to 13:00. Ten seats each, no experience needed. You take your jars home.</p>
+        </div>
+        <figure class="workshops__photo"><img src="images/workshop-1248.webp" srcset="images/workshop-624.webp 624w, images/workshop-1248.webp 1248w" sizes="(min-width: 60rem) 40vw, 92vw" width="1248" height="832" alt="Two hands pressing shredded cabbage into a glass jar with a wooden pestle, a small bowl of salt and a board of cabbage beside it." loading="lazy"></figure>
+      </div>
+      <ul class="tickets">
+        <li class="ticket f-kimchi">
+          <p class="ticket__when"><span class="ticket__nth">1st</span> Saturday of the month<span class="ticket__next" data-nth="1" hidden></span></p>
+          <div class="ticket__what"><h3>Kimchi morning</h3><p>Pack one jar of kimchi.</p></div>
+          <div class="ticket__buy"><p class="ticket__price">$55</p><button class="btn btn--line" type="button" data-add="class-kimchi" data-name="Kimchi morning seat" data-price="55" aria-label="Book a seat at Kimchi morning">Book a seat</button></div>
+        </li>
+        <li class="ticket ticket--duo f-kraut" style="--c2: #1F5C3A">
+          <p class="ticket__when"><span class="ticket__nth">2nd</span> Saturday of the month<span class="ticket__next" data-nth="2" hidden></span></p>
+          <div class="ticket__what"><h3>Kraut and pickles</h3><p>Pack a jar of each.</p></div>
+          <div class="ticket__buy"><p class="ticket__price">$60</p><button class="btn btn--line" type="button" data-add="class-kraut" data-name="Kraut and pickles seat" data-price="60" aria-label="Book a seat at Kraut and pickles">Book a seat</button></div>
+        </li>
+        <li class="ticket f-kombucha">
+          <p class="ticket__when"><span class="ticket__nth">3rd</span> Saturday of the month<span class="ticket__next" data-nth="3" hidden></span></p>
+          <div class="ticket__what"><h3>Kombucha</h3><p>Start a batch and take a SCOBY home.</p></div>
+          <div class="ticket__buy"><p class="ticket__price">$45</p><button class="btn btn--line" type="button" data-add="class-kombucha" data-name="Kombucha class seat" data-price="45" aria-label="Book a seat at the Kombucha class">Book a seat</button></div>
+        </li>
+        <li class="ticket ticket--duo f-carrots" style="--c2: #7A1035">
+          <p class="ticket__when"><span class="ticket__nth">4th</span> Saturday of the month<span class="ticket__next" data-nth="4" hidden></span></p>
+          <div class="ticket__what"><h3>Carrots and kvas</h3><p>Pack a jar of each.</p></div>
+          <div class="ticket__buy"><p class="ticket__price">$60</p><button class="btn btn--line" type="button" data-add="class-carrots" data-name="Carrots and kvas seat" data-price="60" aria-label="Book a seat at Carrots and kvas">Book a seat</button></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sampler" id="sampler" aria-labelledby="sampler-title">
+    <div class="wrap sampler__grid">
+      <div class="box" role="img" aria-label="A box of four jars: kimchi, ginger carrots, dill pickles and beet kvas.">
+        <img class="f-kimchi" src="images/hero-kimchi-448.webp" srcset="images/hero-kimchi-448.webp 448w, images/hero-kimchi-800.webp 800w" sizes="(min-width: 60rem) 20vw, 44vw" width="800" height="1000" alt="" loading="lazy">
+        <img class="f-carrots" src="images/hero-carrots-448.webp" srcset="images/hero-carrots-448.webp 448w, images/hero-carrots-800.webp 800w" sizes="(min-width: 60rem) 20vw, 44vw" width="800" height="1000" alt="" loading="lazy">
+        <img class="f-pickles" src="images/hero-pickles-448.webp" srcset="images/hero-pickles-448.webp 448w, images/hero-pickles-800.webp 800w" sizes="(min-width: 60rem) 20vw, 44vw" width="800" height="1000" alt="" loading="lazy">
+        <img class="f-kvas" src="images/hero-kvas-448.webp" srcset="images/hero-kvas-448.webp 448w, images/hero-kvas-800.webp 800w" sizes="(min-width: 60rem) 20vw, 44vw" width="800" height="1000" alt="" loading="lazy">
+      </div>
+      <div class="sampler__copy">
+        <h2 class="section-title" id="sampler-title">The sampler: four jars, one box</h2>
+        <p class="sampler__lede">Kimchi, ginger carrots, dill pickles and beet kvas, one jar of each.</p>
+        <div class="price price--plain">
+          <p class="price__amount"><span class="price__num">$32</span> <span class="price__was"><s>$34</s> one by one</span></p>
+          <p class="price__save">You save $2</p>
+          <button class="btn btn--ink" type="button" data-add="sampler" data-name="The sampler box" data-price="32">Add the sampler</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts" id="delivery">
+        <div><dt>Delivery</dt><dd>Packed on ice in recycled paper and shipped on Mondays.</dd></div>
+        <div><dt>Keeping</dt><dd>Six months unopened in the fridge, one month once opened.</dd></div>
+        <div><dt>Lids</dt><dd>A little hiss is normal. It means the jar is alive.</dd></div>
+        <div><dt>Replacements</dt><dd>A jar that arrives broken or flat gets replaced.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="mascot" data-mascot role="img" aria-label="Fermentation Station. A little jar of funk.">
+      <img class="mascot__layer" src="images/mascot-base.webp" alt="" width="720" height="720" loading="lazy">
+      <img class="mascot__layer mascot__jar--l" src="images/mascot-jar-l.webp" alt="" width="720" height="720" loading="lazy">
+      <img class="mascot__layer mascot__jar--r" src="images/mascot-jar-r.webp" alt="" width="720" height="720" loading="lazy">
+      <img class="mascot__layer mascot__lid--l" src="images/mascot-lid-l.webp" alt="" width="720" height="720" loading="lazy">
+      <img class="mascot__layer mascot__lid--r" src="images/mascot-lid-r.webp" alt="" width="720" height="720" loading="lazy">
+      <img class="mascot__layer mascot__bubbles" src="images/mascot-bubbles.webp" alt="" width="720" height="720" loading="lazy">
+    </div>
+    <div class="foot__side">
+      <p class="foot__big">See you at the counter.</p>
+      <p class="foot__note">A made-up shop. Nothing here is for sale, so please do not eat the website.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="#counter">The counter</a>
+        <a href="#waits">Waiting times</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#sampler">Sampler</a>
+        <a href="#delivery">Delivery</a>
+      </nav>
+      <p class="foot__mail">hello@fermentationstation.example</p>
+    </div>
+    <p class="foot__credits">The photographs on this page were made with AI (Magnific and Google Nano Banana 3). Prices, wait times, class times and policies are samples.</p>
+  </div>
+</footer>
+
+<dialog class="drawer" id="basket" aria-labelledby="basket-title" closedby="any">
+  <form method="dialog" class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="basket-title">Your basket</h2>
+      <button class="btn btn--line btn--small" type="submit" value="close">Close</button>
+    </div>
+    <div class="drawer__empty" data-empty>
+      <p>Nothing here yet.</p>
+      <p>The sampler is a good start: four jars for $32.</p>
+      <button class="btn btn--ink" type="button" data-add="sampler" data-name="The sampler box" data-price="32">Add the sampler</button>
+    </div>
+    <ul class="drawer__list" data-list></ul>
+    <div class="drawer__foot">
+      <p class="drawer__total"><span>Total</span> <b data-total>$0</b></p>
+      <button class="btn btn--ink" type="button" disabled>Check out</button>
+      <p class="drawer__note">This is a demo shop. Check out is switched off and nothing is ordered.</p>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="quiz" id="quiz" aria-labelledby="quiz-title" data-state="ask" closedby="any">
+  <div class="quiz__inner">
+    <div class="quiz__head">
+      <h2 id="quiz-title">Which ferment are you?</h2>
+      <button class="btn btn--line btn--small" type="button" data-quiz-close>Close</button>
+    </div>
+    <div class="quiz__ask" data-quiz-ask>
+      <div class="quiz__meta">
+        <p class="quiz__progress" data-quiz-progress aria-live="polite">Question 1 of 3</p>
+        <button class="quiz__back" type="button" data-quiz-back hidden>Back</button>
+      </div>
+      <fieldset class="quiz__step" data-step>
+        <legend>What’s your mood?</legend>
+        <button class="quiz__opt" type="button" data-pts="kimchi:2,pickles:1">Bold and loud</button>
+        <button class="quiz__opt" type="button" data-pts="carrots:2,kombucha:1">Bright and sunny</button>
+        <button class="quiz__opt" type="button" data-pts="kraut:2,kvas:1">Calm and cozy</button>
+      </fieldset>
+      <fieldset class="quiz__step" data-step hidden>
+        <legend>What’s in your snack drawer?</legend>
+        <button class="quiz__opt" type="button" data-pts="pickles:2,carrots:1">Something crunchy</button>
+        <button class="quiz__opt" type="button" data-pts="kombucha:2,kimchi:1">Something fizzy</button>
+        <button class="quiz__opt" type="button" data-pts="kvas:2,kraut:1">Something hearty</button>
+      </fieldset>
+      <fieldset class="quiz__step" data-step hidden>
+        <legend>How patient are you?</legend>
+        <button class="quiz__opt" type="button" data-pts="kimchi:1,carrots:1">A week is plenty</button>
+        <button class="quiz__opt" type="button" data-pts="kombucha:1,pickles:1">About ten days</button>
+        <button class="quiz__opt" type="button" data-pts="kvas:1,kraut:1">Good things take weeks</button>
+      </fieldset>
+    </div>
+    <div class="quiz__result" data-quiz-result hidden>
+      <img class="quiz__jar" data-quiz-img src="images/hero-kimchi-448.webp" alt="" width="448" height="560">
+      <div class="quiz__verdict">
+        <p class="quiz__you">You are</p>
+        <h3 data-quiz-name tabindex="-1">Kimchi</h3>
+        <p data-quiz-line>Bold, a little loud and good at parties.</p>
+        <div class="quiz__actions">
+          <button class="btn btn--ink" type="button" data-quiz-show>Show me the jar</button>
+          <button class="btn btn--line" type="button" data-quiz-again>Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<p class="visually-hidden" role="status" data-status></p>
+<div class="fx" aria-hidden="true" data-fx></div>
+<script src="main.js"></script>
+</body>
+</html>

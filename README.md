@@ -1,0 +1,46 @@
+# Fermentation Station
+
+A made-up online shop for fermented goods, laid out like a market counter: one deep color per ferment, big signage type and a white counter. Nothing on it is for sale.
+
+**Open it:** double-click `index.html`. No install, no build. (It loads two Google Fonts, so it wants an internet connection to look its best.)
+
+## What is on the page
+
+- **The counter (hero):** "Still bubbling." and six touching color columns, one jar each. Hover widens a column; clicking jumps to that ferment.
+- **One band per ferment:** a full-width band in the ferment's color with the photo, the name, how long it waits, what it is good with, and a white price card with Add to basket. The card wobbles when you add.
+- **The stripe under the nav** takes the color of the band you are looking at, and so do the basket count, the tab icon and the browser bar on phones.
+- **Packed by hand:** a photo of the jars being packed and a few lines about how.
+- **Waiting times:** thick bars in each ferment's color.
+- **Workshops:** four tickets, each showing its next real date (worked out from today, so it never goes stale).
+- **Sampler:** four jars in a box, with the saving shown.
+- **Quiz:** "Which ferment are you?" opens three questions; the answer takes that ferment's color.
+- **Basket:** slides in from the right and is kept for the browser tab. Check out is switched off on purpose.
+
+All motion switches off for visitors who ask their device for reduced motion, and the page works with scripting off (the basket, add buttons and quiz are simply not shown).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page and all its words, prices, serving ideas and class details |
+| `styles.css` | All styling. The six colors are the `.f-*` classes at the top |
+| `main.js` | Basket, quiz, color stripe and tab icon, workshop dates, menu, mascot, reveals |
+| `images/` | Photos, logo layers, favicon and `og-image.jpg` (the link preview) |
+| `image-sources/` | Full-size originals of new photos, and the photos they replaced. Not used by the page |
+| `brand/` | Jar, label and campaign designs. The final ones are in `v4/`: ads in `ads/`, product photos in `photos/` |
+| `docs/`, `AGENTS.md`, `CLAUDE.md` | Goal, map, decisions and rules for AI tools |
+| `old/` | The previous pastel version, kept working. Safe to delete |
+
+## Changing things
+
+- **Prices and products:** search `index.html`. Each Add button carries `data-name` and `data-price`.
+- **Colors:** the `.f-kimchi` … `.f-kvas` classes at the top of `styles.css`. `--c` is the color, `--on` is the text color on it. The nav stripe colors (`body[data-flavor=…]`) repeat them.
+- **Workshops:** the four `.ticket` items in `index.html`. The next date is worked out from `data-nth` (1st to 4th Saturday).
+- **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`.
+- **Link preview:** once the site has an address, change `og:image` in `index.html` to the full URL of `images/og-image.jpg`.
+
+## Good to know
+
+- The photographs were generated with AI (Magnific and Google Nano Banana 3). Check their terms before using them on a real site.
+- Prices, wait times, class times and policies are samples. The footer says the shop is made up.
+- `.hallmark/` holds an old design log and the two original logo PNGs are the source art; none of them are used by the page.

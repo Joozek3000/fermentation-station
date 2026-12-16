@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Color shelf",
+  "theme": "custom",
+  "axes": "light/rounded-sans/chromatic-pink",
+  "hero": "Stage",
+  "nav": "floating pill",
+  "footer": "animated logo tile",
+  "imagery": "generated stills (six jars, one flat lay) and the owner logo split into animated layers",
+  "photos": [],
+  "entry": "a color ripple from the chip, bubbles, a hopping logo",
+  "fingerprint": "color shelf / six tiles / chart / tickets / box / mascot",
+  "sections": [
+   "hero picker",
+   "range",
+   "how it is made with ingredients",
+   "workshop tickets",
+   "sampler box with delivery facts",
+   "footer mascot"
+  ],
+  "signature": "the color picker that turns the whole page the color of the jar, spreading from the chip you press",
+  "waived": [],
+  "prompt": "Fermentation Station, a fun minimalistic pastel shop for fermented goods in jars, with workshops, the owner logo and animation",
+  "date": "2026-11-30",
+  "mode": "build"
+ }
+]

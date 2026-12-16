@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fermentation Station label artwork, v4 (Moods + Fizz)</title>
+<!-- Each label is a full wrap: 3248 x 800 px = 284 x 70 mm. The front is the middle. -->
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=block" rel="stylesheet">
+<style>body{margin:0}svg{display:block}</style></head><body><script>
+const W=3248,H=800,C=W/2,d='both';
+const N=['KIMCHI','CARROTS','KOMBUCHA','KRAUT','PICKLES','KVAS'];
+const T=(x,y,s,f,fill,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" font-family="${f}" fill="${fill}" text-anchor="middle" ${o}>${t}</text>`;
+const cv=document.createElement('canvas').getContext('2d');
+const PAL=[['#E5231B','#FF9EC4','#FFEBDD'],['#F55A00','#8ADAF9','#FFF3C9'],['#2457F0','#FFD93B','#FFFDF0'],['#CBE63B','#0D5A34','#0D5A34'],['#0B5D3B','#FF8FBF','#EFFFC2'],['#7B0B45','#FF5A1F','#FFC7E6']];
+function face(i){
+ const bg=PAL[i][0],ln=PAL[i][2],S=`fill="none" stroke="${ln}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"`,f=`fill="${ln}"`,b=`fill="${bg}"`;
+ const blush=(x,y)=>[[-46,8],[0,-12],[46,8]].map(([a,c])=>`<ellipse cx="${x+a}" cy="${y+c}" rx="13" ry="22" transform="rotate(18 ${x+a} ${y+c})" ${f}/>`).join('');
+ const eye=(x,y,r,px,py)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f}/><circle cx="${x+px}" cy="${y+py}" r="${r*.34}" ${b}/>`;
+ const A=[
+ /* kimchi: shouting */ `<path d="M${C-330} 105L${C-135} 185M${C+330} 105L${C+135} 185" ${S}/>${eye(C-225,262,62,20,-18)}${eye(C+225,262,62,-20,-18)}<path d="M${C-230} 380Q${C} 300 ${C+230} 380Q${C+250} 640 ${C} 650Q${C-250} 640 ${C-230} 380Z" ${f}/><path d="M${C-140} 560Q${C} 440 ${C+140} 560Q${C+80} 622 ${C} 622Q${C-80} 622 ${C-140} 560Z" ${b}/><path d="M${C-185} 378Q${C} 322 ${C+185} 378L${C+178} 418Q${C} 372 ${C-178} 418Z" ${b}/>`,
+ /* carrots: huge sunny grin */ `${eye(C-205,215,74,22,-24)}${eye(C+205,215,74,22,-24)}${blush(C-380,360)}${blush(C+380,360)}<path d="M${C-290} 360H${C+290}Q${C+260} 640 ${C} 640Q${C-260} 640 ${C-290} 360Z" ${f}/><path d="M${C-240} 392H${C+240}L${C+222} 470H${C-222}Z" ${b}/>${[-160,-80,0,80,160].map(x=>`<path d="M${C+x} 392V470" stroke="${ln}" stroke-width="12"/>`).join('')}`,
+ /* kombucha: blissed out, blowing a bubble */ `<path d="M${C-320} 280Q${C-220} 160 ${C-120} 280M${C+120} 280Q${C+220} 160 ${C+320} 280" ${S}/>${blush(C-345,400)}${blush(C+345,400)}<circle cx="${C}" cy="420" r="46" ${f}/><circle cx="${C+120}" cy="520" r="112" ${b} stroke="${ln}" stroke-width="26"/><path d="M${C+55} 500Q${C+68} 448 ${C+118} 440" ${S} style="stroke-width:20"/><circle cx="${C+330}" cy="590" r="36" ${f}/><circle cx="${C+425}" cy="500" r="20" ${f}/>`,
+ /* kraut: has been waiting 21 days */ `${eye(C-210,270,92,0,30)}${eye(C+210,270,92,0,30)}<rect x="${C-320}" y="165" width="640" height="100" ${b}/><path d="M${C-325} 268H${C-95}M${C+95} 268H${C+325}" ${S}/><path d="M${C-170} 530H${C+170}" ${S} style="stroke-width:36"/><path d="M${C-300} 400Q${C-210} 440 ${C-120} 400M${C+120} 400Q${C+210} 440 ${C+300} 400" ${S} style="stroke-width:16"/>`,
+ /* pickles: sour pucker, one eye shut */ `${eye(C-215,255,76,18,16)}<path d="M${C+320} 170L${C+140} 255L${C+320} 340" ${S}/><path d="M${C-320} 120Q${C-215} 70 ${C-120} 130" ${S}/><path d="M${C-190} 520Q${C-140} 430 ${C-90} 520T${C+10} 520T${C+110} 520T${C+210} 520" ${S} style="stroke-width:36"/>${blush(C-370,420)}${blush(C+390,440)}`,
+ /* kvas: pure theatre */ `<path d="M${C-335} 190Q${C-230} 60 ${C-110} 150M${C+110} 205Q${C+230} 150 ${C+335} 225" ${S}/><path d="M${C-320} 290Q${C-215} 385 ${C-110} 290M${C+110} 290Q${C+215} 385 ${C+320} 290" ${S}/>${[-300,-215,-130,130,215,300].map((x,k)=>`<path d="M${C+x} ${k%3==1?345:322}l${(k%3-1)*22} 46" ${S} style="stroke-width:18"/>`).join('')}<path d="M${C+255} 420Q${C+330} 520 ${C+255} 560Q${C+180} 520 ${C+255} 420Z" ${f}/><path d="M${C-140} 520Q${C-70} 440 ${C} 488Q${C+70} 440 ${C+140} 520Q${C} 640 ${C-140} 520Z" ${f}/><path d="M${C-120} 522Q${C} 548 ${C+120} 522" fill="none" stroke="${bg}" stroke-width="14"/>`][i];
+ return A;}
+function both(i){
+ const P=PAL[i],t=N[i],h=236,y=528;
+ cv.font='400 400px Modak';const m=cv.measureText(t),a=m.actualBoundingBoxAscent,de=m.actualBoundingBoxDescent,w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,sy=h/(a+de),sx=Math.min(sy*1.5,960/w);
+ const word=(x,o)=>`<g transform="translate(${x-w*sx/2} ${y}) scale(${sx} ${sy})"><text x="${m.actualBoundingBoxLeft}" y="${a}" font-size="400" font-family="Modak" vector-effect="non-scaling-stroke" ${o}>${t}</text></g>`;
+ /* the head: a soft jar-shaped blob the face sits in */
+ const head=(x,o)=>`<path transform="translate(${x} 0)" d="M-300 60Q0 12 300 60Q400 80 402 250Q404 430 350 520H-350Q-404 430 -402 250Q-400 80 -300 60Z" ${o}/>`;
+ const xs=[C-1624,C,C+1624];let out=`<rect width="${W}" height="${H}" fill="${P[0]}"/>`;
+ for(let k=15;k>=1;k--){const c=k%2?P[0]:P[1],o=`fill="${c}" stroke="${c}" stroke-width="${k*62+6}" stroke-linejoin="round"`;out+=xs.map(x=>head(x,o)+word(x,o)).join('')}
+ const f=`<g transform="translate(${C} 280) scale(.76) translate(${-C} -368)">${face(i)}</g>`;
+ return out+xs.map(x=>`<g transform="translate(${x-C} 0)">${f}</g>`+word(x,`fill="${P[2]}"`)).join('');}
+Promise.all(['400 100px Modak','400 100px "Bagel Fat One"','800 100px "Bricolage Grotesque"'].map(f=>document.fonts.load(f))).then(()=>{document.body.innerHTML=N.map((_,i)=>`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${both(i)}</svg>`).join('')});
+</script></body></html>

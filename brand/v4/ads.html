@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>It’s supposed to do that: campaign</title>
+<!-- Layers for ads.py, which adds the rings. ads.html?ad=kimchi&f=feed (1080x1350) or &f=story (1080x1920). &mask=1 draws only the shapes the rings grow from. -->
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Bagel+Fat+One&display=block" rel="stylesheet">
+<style>body{margin:0}svg{display:block}</style></head><body><main></main><script>
+const PAL={kimchi:['#E5231B','#FF9EC4','#FFEBDD'],carrots:['#F55A00','#8ADAF9','#FFF3C9'],kombucha:['#2457F0','#FFD93B','#FFFDF0'],kraut:['#CBE63B','#0D5A34','#0D5A34'],pickles:['#0B5D3B','#FF8FBF','#EFFFC2'],kvas:['#7B0B45','#FF5A1F','#FFC7E6']};
+/* j: jar centre x, y, scale, turn.  h: blocks of [lines, x, top, width, biggest size, anchor].  p: sign-off centre */
+const ADS={
+ kimchi:{feed:{j:[560,905,1.02,-7],h:[[['OPEN ME.','I DARE YOU.'],540,70,960,232,'middle']],p:[330,1262]},story:{j:[550,1000,.88,-7],h:[[['OPEN ME.','I DARE YOU.'],540,265,960,232,'middle']],p:[540,1432]}},
+ carrots:{feed:{j:[540,465,.9,11],h:[[['YES, WE’RE','FIZZING.'],540,880,960,225,'middle']],p:[540,1278]},story:{j:[540,655,.84,11],h:[[['YES, WE’RE','FIZZING.'],540,1048,960,225,'middle']],p:[540,1435]}},
+ kombucha:{feed:{j:[775,640,1.12,14],h:[[['TEN','DAYS','OF','DOING','NOTHING.'],60,110,520,245,'start']],p:[330,1262]},story:{j:[785,815,1.08,14],h:[[['TEN','DAYS','OF','DOING','NOTHING.'],60,330,540,255,'start']],p:[330,1435]}},
+ kraut:{feed:{j:[540,835,.82,0],h:[[['THREE WEEKS','IN HERE.'],540,70,960,215,'middle']],p:[540,1275]},story:{j:[540,980,.86,0],h:[[['THREE WEEKS','IN HERE.'],540,265,960,215,'middle']],p:[540,1435]}},
+ pickles:{feed:{j:[590,650,.86,9],h:[[['TOO SOUR?'],540,60,960,225,'middle'],[['GOOD.'],60,1015,620,270,'start']],p:[760,1278]},story:{j:[560,800,.8,9],h:[[['TOO SOUR?'],540,265,960,225,'middle'],[['GOOD.'],540,1165,700,270,'middle']],p:[540,1435]}},
+ kvas:{feed:{j:[700,860,.98,-13],h:[[['SORRY ABOUT','YOUR SHIRT.'],540,60,960,215,'middle']],p:[330,1262]},story:{j:[560,985,.86,-13],h:[[['SORRY ABOUT','YOUR SHIRT.'],540,265,960,215,'middle']],p:[540,1435]}}};
+const JAR='M222 137H670Q687 137 687 155V205Q687 222 665 224Q711 236 711 300V970Q711 1034 640 1034H258Q187 1034 187 970V300Q187 236 233 224Q206 222 206 205V155Q206 137 222 137Z';
+const BOT='M392 113H504Q520 113 520 130V180H506V330C510 400 618 410 618 560V1030Q618 1079 570 1079H340Q291 1079 291 1030V560C291 410 392 400 392 330V180H376V130Q376 113 392 113Z';
+const mask=new URLSearchParams(location.search).get('mask');
+const cv=document.createElement('canvas').getContext('2d');
+function ad(k,f){const W=1080,H=f==='feed'?1350:1920,P=PAL[k],A=ADS[k][f],[jx,jy,js,jr]=A.j,S='stroke-linejoin="round" vector-effect="non-scaling-stroke"';
+ let lines=[];for(const [ls,x,top,w,max,an] of A.h){cv.font='400 100px Modak';const fs=Math.min(max,...ls.map(t=>w*100/cv.measureText(t).width));let y=top;for(const t of ls){y+=fs*.72;lines.push([t,x,y,fs,an]);y+=fs*.08}}
+ const tx=o=>lines.map(([t,x,y,s,a])=>`<text x="${x}" y="${y}" font-family="Modak" font-size="${s}" text-anchor="${a}" ${S} ${o}>${t}</text>`).join('');
+ const g=`transform="translate(${jx} ${jy}) rotate(${jr}) scale(${js}) translate(-449 ${k==='kombucha'?-596:-585})"`,jar=o=>`<g ${g}><path d="${k==='kombucha'?BOT:JAR}" ${S} ${o}/></g>`;
+ const [px,py]=A.p,pill=o=>`<rect x="${px-285}" y="${py-44}" width="570" height="88" rx="44" ${S} ${o}/>`;
+ if(mask)return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${tx('')}${jar('')}${pill('')}${logo(k,f,px,py,['#000'])}</svg>`;
+ let h=`<g ${g}><image href="cutouts/${k}.png" width="896" height="1152"/></g>`+tx(`fill="${P[0]}" stroke="${P[0]}" stroke-width="34"`)+tx(`fill="${P[2]}"`)+pill(`fill="${P[2]}"`);
+ const inv=k==='kraut'?'#CBE63B':P[0];
+ h+=`<text x="${px}" y="${py+13}" text-anchor="middle" font-family="Bagel Fat One" font-size="38" fill="${inv}">It’s supposed to do that.</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${h}${logo(k,f,px,py,P)}</svg>`}
+const LOGO={kimchi:[880,1215],carrots:[925,70],kombucha:[60,975],kraut:[880,1120],pickles:[60,900],kvas:[60,1040]};
+function logo(k,f,px,py,P){const w=150,h=73,[x,y]=f==='story'?[px-75,py+66]:LOGO[k];return `<rect x="${x-20}" y="${y-16}" width="${w+40}" height="${h+32}" rx="22" fill="${P[0]}"/><image href="../../images/logo-lockup.webp" x="${x}" y="${y}" width="${w}" height="${h}" style="filter:brightness(0)${k==='kraut'?'':' invert(1)'}"/>`}
+Promise.all(['400 100px Modak','400 100px "Bagel Fat One"'].map(f=>document.fonts.load(f))).then(()=>{const q=new URLSearchParams(location.search);document.body.innerHTML=ad(q.get('ad')||'kimchi',q.get('f')||'feed')});
+</script></body></html>

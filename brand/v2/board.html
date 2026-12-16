@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fermentation Station: three directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=block" rel="stylesheet">
+<style>
+body{margin:0;width:1800px;background:#fff;color:#14110F;font:400 24px/1.45 "Bricolage Grotesque",sans-serif}
+section{display:grid;grid-template-columns:1156px 560px;gap:0 28px;padding:40px 28px 24px}
+header{grid-column:1/-1;display:flex;gap:28px;align-items:baseline;margin-bottom:20px}
+h2{margin:0;font-size:64px;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}p{margin:0;max-width:62ch}
+.line{height:700px;background-size:cover;background-position:50% 50%}
+.ad{position:relative;width:1080px;height:1350px;overflow:hidden;background-size:cover;transform-origin:0 0}
+.frame{width:560px;height:700px;overflow:hidden}.frame .ad{transform:scale(.5186)}
+.ad>*{position:absolute}.ad img{width:170px;left:64px;bottom:56px}
+.f b{left:60px;top:58px;width:980px;font:400 132px/.94 "Bagel Fat One";color:#0E4A2C}
+.z svg{left:0;top:0}
+.d b{left:60px;top:44px;font-weight:800;font-size:184px;line-height:.88;letter-spacing:-.05em}
+body.one{width:1080px}body.one section,body.one header,body.one .line{display:block;padding:0;margin:0}body.one header,body.one .line,body.one section:not(.on){display:none}body.one .frame{width:1080px;height:1350px}body.one .ad{transform:none}
+</style></head><body>
+<section id="faces"><header><h2>1. Moods</h2><p>Every ferment has a face, taken from the jar characters in the logo and the personalities already on the site. The jars do the talking in the ads.</p></header>
+<div class="line" style="background-image:url(renders/faces-lineup.png)"></div><div class="frame"><div class="ad f" style="background-image:url(renders/faces-ad.png)"><b>I’ve been in here for three weeks.</b><img src="../../images/logo-lockup.webp" alt="" style="filter:brightness(0)"></div></div></section>
+<section id="fizz"><header><h2>2. Fizz</h2><p>Names too big for the jar, in lettering that shakes like it is about to pop. It grows out of the bubble letters in the logo.</p></header>
+<div class="line" style="background-image:url(renders/fizz-lineup.png)"></div><div class="frame"><div class="ad z" style="background-image:url(renders/fizz-ad.png)"><svg width="1080" height="1350" data-z></svg><img src="../../images/logo-lockup.webp" alt="" style="filter:brightness(0)"></div></div></section>
+<section id="deadpan"><header><h2>3. Fair warning</h2><p>The label admits, calmly, the thing you would complain about. Each one is also an ad. The campaign line answers it.</p></header>
+<div class="line" style="background-image:url(renders/deadpan-lineup.png)"></div><div class="frame"><div class="ad d" style="background-image:url(renders/deadpan-ad.png)"><b>It’s supposed<br>to do that.</b><img src="../../images/logo-lockup.webp" alt="" style="filter:brightness(0)"></div></div></section>
+<script>
+const T=(y,s,t,o)=>`<text x="540" y="${y}" text-anchor="middle" font-family="Modak" font-size="${s}" stroke-linejoin="round" ${o}>${t}</text>`;let h='';
+for(let k=5;k;k--){const c=k%2?'#E5231B':'#FF9EC4',o=`fill="${c}" stroke="${c}" stroke-width="${k*22-6}"`;h+=T(232,250,'OPEN',o)+T(420,214,'SLOWLY',o)}
+document.querySelector('[data-z]').innerHTML=h+T(232,250,'OPEN','fill="#FFE9D6"')+T(420,214,'SLOWLY','fill="#FFE9D6"');
+const a=new URLSearchParams(location.search).get('ad');if(a){document.body.className='one';document.getElementById(a).classList.add('on')}
+</script></body></html>

@@ -1,0 +1,74 @@
+/* Motion for Fermentation Station. Only transform, opacity and clip-path move.
+   Every rule is either behind (prefers-reduced-motion: no-preference) or gated by .js.reveal-on, which the page only sets
+   when the visitor has not asked for reduced motion; with scripting off nothing is ever hidden. */
+
+:root { --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ---------- the hero settles in once, from visible ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes settle { from { transform: translateY(26px) scale(0.97); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .w { animation: rise 760ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .hero .lede { animation: rise 760ms var(--ease-out) 460ms both; }
+  .hero .pick { animation: rise 760ms var(--ease-out) 560ms both; }
+  .hero .actions { animation: rise 760ms var(--ease-out) 660ms both; }
+  .hero__photo { animation: settle 900ms var(--ease-out) 120ms both; }
+  .hero .cap { animation: rise 760ms var(--ease-out) 700ms both; }
+  .brand:hover { animation: wiggle 520ms var(--ease-out); }
+}
+@keyframes wiggle { 0%, 100% { transform: none; } 30% { transform: rotate(-3deg); } 65% { transform: rotate(2deg); } }
+
+/* ---------- reveals: below the fold, hidden only while the observer is watching ---------- */
+.js.reveal-on [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.js.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* the sampler box gets packed: four jars drop in one after another */
+.js.reveal-on .box img { opacity: 0; transform: translateY(-30px) rotate(-3deg); transition: opacity 480ms var(--ease-out), transform 720ms var(--ease-spring); transition-delay: calc(var(--i, 0) * 150ms); }
+.js.reveal-on .box.is-in img { opacity: 1; transform: none; }
+
+/* the timetable draws its lines, drops its stations and counts its days */
+.js.reveal-on .chart:not(.is-in) .chart__line { clip-path: inset(0 100% 0 0); }
+.js.reveal-on .chart__line::after { transform: scale(0); transition: transform 380ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 640ms); }
+.js.reveal-on .chart.is-in .chart__line::after { transform: scale(1); }
+.js.reveal-on .chart__days { opacity: 0; transition: opacity 420ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 240ms); }
+.js.reveal-on .chart.is-in .chart__days { opacity: 1; }
+
+/* ---------- the mascot: jars hop, lids pop, bubbles fizz ---------- */
+@keyframes hop { 0% { transform: none; } 28% { transform: translateY(-5%) rotate(var(--tilt, -3deg)); } 56% { transform: translateY(0) rotate(0deg); } 72% { transform: translateY(-1.6%); } 100% { transform: none; } }
+@keyframes pop { 0% { transform: none; } 34% { transform: translateY(-11%) rotate(var(--spin, -16deg)); } 68% { transform: translateY(1.5%) rotate(calc(var(--spin, -16deg) * -0.12)); } 100% { transform: none; } }
+@keyframes fizz { 0% { transform: none; opacity: 1; } 40% { transform: translateY(-16%) scale(1.08); opacity: 0; } 52% { transform: translateY(10%) scale(0.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot.is-playing .mascot__jar--l { --tilt: -3deg; animation: hop 900ms var(--ease-out) both; }
+  .mascot.is-playing .mascot__jar--r { --tilt: 3deg; animation: hop 900ms var(--ease-out) 110ms both; }
+  .mascot.is-playing .mascot__lid--l { --spin: -16deg; animation: pop 1000ms var(--ease-spring) 60ms both; }
+  .mascot.is-playing .mascot__lid--r { --spin: 16deg; animation: pop 1000ms var(--ease-spring) 170ms both; }
+  .mascot.is-playing .mascot__bubbles { animation: fizz 1400ms var(--ease-out) 120ms both; }
+}
+
+/* ---------- the quiz dialog: it opens, each question rises in, the answer settles ---------- */
+@keyframes quiz-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+@keyframes veil-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz[open] { animation: quiz-in 360ms var(--ease-out); }
+  .quiz[open]::backdrop { animation: veil-in 360ms var(--ease-out); }
+  .quiz__step:not([hidden]) { animation: rise 420ms var(--ease-out) both; }
+  .quiz[data-state="result"] .quiz__jar { animation: settle 760ms var(--ease-out) both; }
+  .quiz[data-state="result"] .quiz__verdict > * { animation: rise 560ms var(--ease-out) both; }
+  .quiz[data-state="result"] .quiz__verdict > :nth-child(2) { animation-delay: 90ms; }
+  .quiz[data-state="result"] .quiz__verdict > :nth-child(3) { animation-delay: 180ms; }
+}
+
+/* ---------- bubble bursts and the bubble that flies to the basket ---------- */
+.fx { position: fixed; inset: 0; z-index: var(--z-toast); overflow: hidden; pointer-events: none; }
+.bubble { position: absolute; left: 0; top: 0; width: var(--s, 14px); height: var(--s, 14px); border-radius: 50%; background: var(--color-accent); opacity: 0; }
+.bubble::after { content: ""; position: absolute; left: 24%; top: 20%; width: 30%; height: 30%; border-radius: 50%; background: var(--color-paper); }
+
+/* ---------- picking a jar: the new color spreads from the chip you pressed ---------- */
+@keyframes ripple { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)); } to { clip-path: circle(var(--vr, 150vmax) at var(--vx, 50%) var(--vy, 50%)); } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root) { z-index: 1; }
+  ::view-transition-new(root) { z-index: 2; animation: ripple 720ms var(--ease-out) both; }
+}
+::view-transition, ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { pointer-events: none; }
+html.vt *, html.vt *::before, html.vt *::after { transition: none !important; }
