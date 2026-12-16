@@ -100,7 +100,7 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .counter__price { font-size: clamp(1.15rem, 1.5vw, 1.7rem); font-weight: 700; }
 
 /* ---------- one band per ferment ---------- */
-.band { --focus: var(--on); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(92svh, 62rem); background: var(--c); color: var(--on); }
+.band { --focus: var(--on); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(92svh, 62rem, 70vw); background: var(--c); color: var(--on); }
 .band__photo { position: relative; min-height: 22rem; overflow: hidden; }
 .band__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .band--flip .band__photo { order: 2; }
