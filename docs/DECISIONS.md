@@ -2,6 +2,18 @@
 
 Newest first. One entry per call that someone might question later.
 
+## 2026-12-16: Demo check out on a local server
+
+- **Decision:** Check out works. `server.py` (Python standard library, no dependencies) serves the site and saves each order to `orders.jsonl` with a number like FS-1001. There is no payment, nothing is sent anywhere, and the page still says it is a demo. The server takes names and prices from `index.html`, never from the browser, and only accepts JSON, so another site can't post orders to it.
+- **Why:** the owner asked for a backend for the basket.
+- **Rejected:** saving the basket only, Stripe test-mode checkout, and hosting it on Cloudflare, Netlify or Vercel. There is no hosting yet, so it runs locally for now.
+
+## 2026-12-16: Artisan jar with colored lids (v5)
+
+- **Decision:** the jar becomes compact and straight-sided with a gently rounded shoulder, after the owner's reference `jar_example.png`. The white twist-off cap becomes a ridged enamel lid in each label's accent color: pink kimchi, light blue carrots, yellow kombucha, dark green kraut, pink pickles, orange kvas. The labels don't change and stay a band around the middle. The layout is in `brand/v5/jars.py` (renders in `brand/v5/renders/`), and Google Flow (Nano Banana 3) edits the existing photos to swap in the new jar. The campaign keeps its words and layouts with the new jar cut out of those photos (`brand/v5/ads/`); its rings now follow each jar's own outline instead of one drawn jar shape.
+- **Why:** the owner said the labels look modern and fun but the jar looked old-school, and that the lids should be colorful too.
+- **Rejected:** a taller, slimmer mason-style jar (the owner tried it on every photo, then preferred the shorter one; the tall versions are kept in the `flow/` folders), lids in the label's main color, taller labels like the reference, and ComfyUI (its cloud subscription was inactive last time).
+
 ## 2026-12-16: Beets became Kvas, and the jars were refilled
 
 - **Decision:** the beet product is called Kvas (full name "Beet kvas") everywhere, including its key, link and file names. The other five product photos were edited in Google Flow (Nano Banana 3) so the food looks home-fermented; jars, labels and light stayed the same.

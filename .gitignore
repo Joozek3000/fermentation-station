@@ -1,1 +1,4 @@
 .scratch/
+orders.jsonl
+__pycache__/
+*.blend1

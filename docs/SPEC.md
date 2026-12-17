@@ -34,5 +34,5 @@ Each item should be something you can check by running, opening or looking at th
 
 ## Out of scope
 
-- Real checkout. It is switched off on purpose.
+- Real payment and delivery. Check out only saves a demo order through the local `server.py`.
 - {{Anything else nobody should spend time on.}}

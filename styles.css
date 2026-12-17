@@ -199,6 +199,8 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .drawer__foot { display: grid; gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: var(--rule); }
 .drawer__total { display: flex; justify-content: space-between; font: 900 2.2rem/1 var(--display); text-transform: uppercase; }
 .drawer__note { font-size: 0.9375rem; color: var(--mute); }
+.drawer__done { padding: 1rem; border: var(--rule); border-radius: var(--radius); font-weight: 600; }
+.drawer__done:empty { display: none; }
 
 /* ---------- quiz ---------- */
 .quiz { width: min(36rem, calc(100% - 2rem)); max-height: min(92dvh, 46rem); margin: auto; padding: 0; border: var(--rule); border-radius: var(--radius); background: #fff; color: var(--ink); }

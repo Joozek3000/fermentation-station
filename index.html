@@ -273,6 +273,7 @@
       <h2 id="basket-title">Your basket</h2>
       <button class="btn btn--line btn--small" type="submit" value="close">Close</button>
     </div>
+    <p class="drawer__done" role="status" data-done></p>
     <div class="drawer__empty" data-empty>
       <p>Nothing here yet.</p>
       <p>The sampler is a good start: four jars for $32.</p>
@@ -281,8 +282,8 @@
     <ul class="drawer__list" data-list></ul>
     <div class="drawer__foot">
       <p class="drawer__total"><span>Total</span> <b data-total>$0</b></p>
-      <button class="btn btn--ink" type="button" disabled>Check out</button>
-      <p class="drawer__note">This is a demo shop. Check out is switched off and nothing is ordered.</p>
+      <button class="btn btn--ink" type="button" data-checkout disabled>Check out</button>
+      <p class="drawer__note">This is a demo shop. Check out saves a pretend order, and nothing is charged or sent.</p>
     </div>
   </form>
 </dialog>

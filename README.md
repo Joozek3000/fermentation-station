@@ -4,6 +4,8 @@ A made-up online shop for fermented goods, laid out like a market counter: one d
 
 **Open it:** double-click `index.html`. No install, no build. (It loads two Google Fonts, so it wants an internet connection to look its best.)
 
+**With check out:** run `py server.py` and open http://127.0.0.1:8137. It serves the page and saves demo orders to `orders.jsonl`, using nothing but Python. `py test_server.py` checks the order API.
+
 ## What is on the page
 
 - **The counter (hero):** "Still bubbling." and six touching color columns, one jar each. Hover widens a column; clicking jumps to that ferment.
@@ -14,7 +16,7 @@ A made-up online shop for fermented goods, laid out like a market counter: one d
 - **Workshops:** four tickets, each showing its next real date (worked out from today, so it never goes stale).
 - **Sampler:** four jars in a box, with the saving shown.
 - **Quiz:** "Which ferment are you?" opens three questions; the answer takes that ferment's color.
-- **Basket:** slides in from the right and is kept for the browser tab. Check out is switched off on purpose.
+- **Basket:** slides in from the right and is kept for the browser tab. Check out sends it to `server.py`, which saves a pretend order and shows its number (FS-1001 and up). Nothing is charged or sent anywhere. Without the server, it says how to start it.
 
 All motion switches off for visitors who ask their device for reduced motion, and the page works with scripting off (the basket, add buttons and quiz are simply not shown).
 
@@ -24,19 +26,21 @@ All motion switches off for visitors who ask their device for reduced motion, an
 | --- | --- |
 | `index.html` | The page and all its words, prices, serving ideas and class details |
 | `styles.css` | All styling. The six colors are the `.f-*` classes at the top |
-| `main.js` | Basket, quiz, color stripe and tab icon, workshop dates, menu, mascot, reveals |
+| `main.js` | Basket, check out, quiz, color stripe and tab icon, workshop dates, menu, mascot, reveals |
+| `server.py` | Serves the site and the demo order API (`POST /api/orders`). Python standard library only |
+| `test_server.py` | Checks the order API: `py test_server.py` |
 | `images/` | Photos, logo layers, favicon and `og-image.jpg` (the link preview) |
 | `image-sources/` | Full-size originals of new photos, and the photos they replaced. Not used by the page |
-| `brand/` | Jar, label and campaign designs. The final ones are in `v4/`: ads in `ads/`, product photos in `photos/` |
+| `brand/` | Jar, label and campaign designs. The labels are in `v4/`; the current jar, product photos and ads are in `v5/` |
 | `docs/`, `AGENTS.md`, `CLAUDE.md` | Goal, map, decisions and rules for AI tools |
 | `old/` | The previous pastel version, kept working. Safe to delete |
 
 ## Changing things
 
-- **Prices and products:** search `index.html`. Each Add button carries `data-name` and `data-price`.
+- **Prices and products:** search `index.html`. Each Add button carries `data-name` and `data-price`, and `server.py` reads its prices from them too (restart it after a change).
 - **Colors:** the `.f-kimchi` … `.f-kvas` classes at the top of `styles.css`. `--c` is the color, `--on` is the text color on it. The nav stripe colors (`body[data-flavor=…]`) repeat them.
 - **Workshops:** the four `.ticket` items in `index.html`. The next date is worked out from `data-nth` (1st to 4th Saturday).
-- **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`.
+- **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`. `python brand/v5/web.py` makes all of them from the full-size photos.
 - **Link preview:** once the site has an address, change `og:image` in `index.html` to the full URL of `images/og-image.jpg`.
 
 ## Good to know

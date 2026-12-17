@@ -103,6 +103,9 @@
   const count = $('[data-count]');
   const openBtn = $('[data-open-basket]');
   const status = $('[data-status]');
+  const checkout = $('[data-checkout]');
+  const done = $('[data-done]');
+  let placing = false;
   const KEY = 'fs-market-basket';
 
   function save() {
@@ -155,6 +158,7 @@
     empty.hidden = items > 0;
     list.hidden = items === 0;
     total.textContent = money(sum);
+    checkout.disabled = items === 0 || placing;
     count.textContent = String(items);
     openBtn.setAttribute('aria-label', 'Open basket, ' + items + (items === 1 ? ' item' : ' items'));
     save();
@@ -175,6 +179,7 @@
     const item = basket.get(id) || { name, price, qty: 0 };
     item.qty += 1;
     basket.set(id, item);
+    done.textContent = '';
     render();
     const n = Number(count.textContent);
     status.textContent = name + ' added. ' + n + (n === 1 ? ' item' : ' items') + ' in the basket.';
@@ -190,6 +195,32 @@
         { duration: 560, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
     }
   }
+
+  /* ---------- check out: server.py saves a pretend order and sends back its number; nothing is charged or sent ---------- */
+  const NEEDS_SERVER = 'Check out needs the demo server: run py server.py, then open http://127.0.0.1:8137.';
+  checkout.addEventListener('click', async () => {
+    placing = true;
+    render();
+    done.textContent = 'Placing your order…';
+    let data;
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: Array.from(basket, ([id, item]) => ({ id, qty: item.qty })) }),
+      });
+      data = await res.json().catch(() => ({}));
+      if (!res.ok) data = { error: data.error || NEEDS_SERVER };
+    } catch (e) {
+      data = { error: NEEDS_SERVER };   /* opened from a file, or the server is not running */
+    }
+    placing = false;
+    if (data.error) { done.textContent = data.error; render(); return; }
+    basket.clear();
+    render();
+    done.textContent = 'Order ' + data.order + ' is in: ' + money(data.total) + '. It is a demo, so nothing was charged and nothing will arrive.';
+    $('.drawer__head .btn', drawer).focus();
+  });
 
   /* ---------- each workshop ticket shows its next real date (classes end at 13:00, so a Saturday counts until then) ---------- */
   const dateFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
