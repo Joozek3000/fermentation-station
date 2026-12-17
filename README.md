@@ -27,6 +27,7 @@ All motion switches off for visitors who ask their device for reduced motion, an
 | `index.html` | The page and all its words, prices, serving ideas and class details |
 | `styles.css` | All styling. The six colors are the `.f-*` classes at the top |
 | `main.js` | Basket, check out, quiz, color stripe and tab icon, workshop dates, menu, mascot, reveals |
+| `campaign.html` | The campaign page: every ad, the loops and the banners. Linked from the footer |
 | `server.py` | Serves the site and the demo order API (`POST /api/orders`). Python standard library only |
 | `test_server.py` | Checks the order API: `py test_server.py` |
 | `images/` | Photos, logo layers, favicon and `og-image.jpg` (the link preview) |
@@ -40,6 +41,7 @@ All motion switches off for visitors who ask their device for reduced motion, an
 - **Prices and products:** search `index.html`. Each Add button carries `data-name` and `data-price`, and `server.py` reads its prices from them too (restart it after a change).
 - **Colors:** the `.f-kimchi` … `.f-kvas` classes at the top of `styles.css`. `--c` is the color, `--on` is the text color on it. The nav stripe colors (`body[data-flavor=…]`) repeat them.
 - **Workshops:** the four `.ticket` items in `index.html`. The next date is worked out from `data-nth` (1st to 4th Saturday).
+- **Campaign:** words and layouts are in `brand/v5/ads.html`. Run `py brand/v5/ads.py` (add `--motion` for the loops), then `py brand/v5/campaign.py` from the project root to refresh `campaign.html` and `images/campaign/`. Both need ffmpeg for the loops.
 - **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`. `python brand/v5/web.py` makes all of them from the full-size photos.
 - **Link preview:** `og:image` in `index.html` is the full URL of `images/og-image.jpg` on GitHub Pages (https://joozek3000.github.io/fermentation-station/). Change it if the site moves.
 

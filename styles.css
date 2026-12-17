@@ -202,6 +202,27 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .drawer__done { padding: 1rem; border: var(--rule); border-radius: var(--radius); font-weight: 600; }
 .drawer__done:empty { display: none; }
 
+/* ---------- campaign page ---------- */
+.camp-hero { display: grid; justify-items: start; gap: 1.25rem; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.camp-hero h1 { max-width: 11ch; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.82; }
+.camp-hero p { max-width: 52ch; font-size: 1.25rem; }
+.camp-hero .camp-note { font-size: 0.9375rem; color: var(--mute); }
+.camp { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: var(--rule); }
+.camp h2 { margin-bottom: 0.75rem; font-size: clamp(2.75rem, 5.5vw, 5rem); }
+.camp__lead { max-width: 56ch; margin-bottom: 1.75rem; }
+.camp__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.25rem; }
+.camp__grid--tall { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+.camp__grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+@media (max-width: 30rem) { .camp__grid--tall { grid-template-columns: 1fr 1fr; gap: 1.5rem 0.75rem; } }
+.ad { display: grid; align-content: start; gap: 0.6rem; }
+.ad img, .ad video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: rgb(26 11 16 / 0.06); }
+.ad figcaption { display: grid; gap: 0.15rem; font-size: 0.9375rem; }
+.ad figcaption b { font-weight: 700; }
+.ad figcaption a { color: var(--mute); text-underline-offset: 3px; }
+.camp-foot { display: grid; justify-items: start; gap: 1.25rem; }
+.camp-foot__btn { color: #fff; border-color: #fff; }
+.camp-foot__btn:hover { background: #fff; color: var(--ink); }
+
 /* ---------- quiz ---------- */
 .quiz { width: min(36rem, calc(100% - 2rem)); max-height: min(92dvh, 46rem); margin: auto; padding: 0; border: var(--rule); border-radius: var(--radius); background: #fff; color: var(--ink); }
 .quiz__inner { display: grid; gap: 1.25rem; padding: 1.5rem; }

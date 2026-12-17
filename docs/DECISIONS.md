@@ -2,6 +2,13 @@
 
 Newest first. One entry per call that someone might question later.
 
+## 2026-12-17: A bigger campaign and its own page
+
+- **Decision:** the campaign grows from 12 ads to 23: a second headline for each jar, 7 ads on the serving photos, and 4 new scenes made in Google Flow (Nano Banana 3) where the warning comes true: kombucha popping its cap, kvas on a white shirt, the six jars in the fridge at night, and kimchi throwing off its lid. Each ad comes in feed, story and three banner sizes, and the 12 jar ads also come as 6-second story loops. `campaign.html` shows them all, says they are concept work and that the photos are AI-made, and is linked from the shop's footer.
+- **Why:** the owner asked for more than the 12 ads and for a campaign page, and chose new headlines, animated ads, serving ads, web banners and new scenes.
+- **Loops are made in code** (the rings move outward and the jar rocks), not in a video model, so they stay sharp and on brand and cost nothing to redo.
+- **The first kimchi scene was redone:** Flow drew the jar taller than the v5 jar. Both tries are in `brand/v5/scenes/flow/kimchi/`.
+
 ## 2026-12-16: Demo check out on a local server
 
 - **Decision:** Check out works. `server.py` (Python standard library, no dependencies) serves the site and saves each order to `orders.jsonl` with a number like FS-1001. There is no payment, nothing is sent anywhere, and the page still says it is a demo. The server takes names and prices from `index.html`, never from the browser, and only accepts JSON, so another site can't post orders to it.
