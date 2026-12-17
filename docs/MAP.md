@@ -25,7 +25,7 @@ Some things live in more than one place and must be changed together:
 
 Photos: full-size original in `brand/v5/photos/` or `image-sources/`, 4:5, then saved to `images/` as WebP by `python brand/v5/web.py`, which also rebuilds the jars in `og-image.jpg`. Ferment sections use `<name>-448.webp` and `<name>-896.webp`. The counter, sampler and quiz use `hero-<name>-448.webp` and `hero-<name>-800.webp`.
 
-The basket is kept in `sessionStorage` for the browser tab. Check out posts the ids and quantities to `server.py`, which prices them from the `data-add` buttons in `index.html` (read at start-up) and appends the order to `orders.jsonl`, which git ignores. Nothing is charged or sent anywhere else.
+The basket is kept in `sessionStorage` for the browser tab. Check out posts the ids and quantities to `server.py`, which prices them from the `data-add` buttons in `index.html` (read at start-up) and appends the order to `orders.jsonl`, which git ignores. When nothing answers as `server.py` would, the browser makes the order itself, numbering it from a counter in `localStorage` (`fs-demo-orders`). Nothing is charged or sent anywhere else.
 
 ## External pieces
 
@@ -33,4 +33,4 @@ The basket is kept in `sessionStorage` for the browser tab. Check out posts the 
 - **Google Flow (Nano Banana 3):** makes the serving photos, through the owner's signed-in Chrome.
 - **Magnific:** made the other photos.
 - **GitHub:** `Joozek3000/fermentation-station` (private).
-- **Hosting:** none yet. `og:image` needs the full address once there is one. Static hosting alone shows the page, but check out then needs `server.py` (or a port of its one endpoint) running somewhere.
+- **Hosting:** none yet. `og:image` needs the full address once there is one. Static hosting such as GitHub Pages runs everything, with check out numbering orders in the browser. Orders are only collected where `server.py` (or a port of its one endpoint) runs.

@@ -4,7 +4,7 @@ A made-up online shop for fermented goods, laid out like a market counter: one d
 
 **Open it:** double-click `index.html`. No install, no build. (It loads two Google Fonts, so it wants an internet connection to look its best.)
 
-**With check out:** run `py server.py` and open http://127.0.0.1:8137. It serves the page and saves demo orders to `orders.jsonl`, using nothing but Python. `py test_server.py` checks the order API.
+**Check out** works everywhere, including GitHub Pages. To collect the orders, run `py server.py` and open http://127.0.0.1:8137: it serves the page and saves each demo order to `orders.jsonl`, using nothing but Python. `py test_server.py` checks the order API.
 
 ## What is on the page
 
@@ -16,7 +16,7 @@ A made-up online shop for fermented goods, laid out like a market counter: one d
 - **Workshops:** four tickets, each showing its next real date (worked out from today, so it never goes stale).
 - **Sampler:** four jars in a box, with the saving shown.
 - **Quiz:** "Which ferment are you?" opens three questions; the answer takes that ferment's color.
-- **Basket:** slides in from the right and is kept for the browser tab. Check out sends it to `server.py`, which saves a pretend order and shows its number (FS-1001 and up). Nothing is charged or sent anywhere. Without the server, it says how to start it.
+- **Basket:** slides in from the right and is kept for the browser tab. Check out sends it to `server.py`, which saves a pretend order and shows its number (FS-1001 and up). Without the server (the page opened as a file, or on static hosting such as GitHub Pages), the browser numbers the order itself and keeps nothing else. Nothing is charged or sent anywhere.
 
 All motion switches off for visitors who ask their device for reduced motion, and the page works with scripting off (the basket, add buttons and quiz are simply not shown).
 

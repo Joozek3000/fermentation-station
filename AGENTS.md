@@ -11,7 +11,7 @@ A made-up online shop for fermented goods, laid out like a market counter. It is
 
 ## Working here
 
-- Plain HTML, CSS and JavaScript, plus `server.py` (Python standard library) for demo orders. No dependencies and no build step. To run it, open `index.html`, or run `py server.py`, which serves the folder at http://127.0.0.1:8137 and makes check out work. `py test_server.py` checks the order API; there is no other test suite.
+- Plain HTML, CSS and JavaScript, plus `server.py` (Python standard library) for demo orders. No dependencies and no build step. To run it, open `index.html`, or run `py server.py`, which serves the folder at http://127.0.0.1:8137 and collects the demo orders (without it, check out numbers orders in the browser). `py test_server.py` checks the order API; there is no other test suite.
 - Match the conventions of the code or assets around the change: naming, structure, comment density, file layout.
 - Use sub-agents for pieces that split cleanly and need different context, such as independent research threads. Don't use them to re-check each step, because every sub-agent re-reads the project and that cost adds up fast.
 - When the work is finished, check it against the definition of done in `docs/SPEC.md` and say what you checked and how. If an item can't be met, name it and say why instead of stopping quietly.

@@ -6,6 +6,7 @@ Newest first. One entry per call that someone might question later.
 
 - **Decision:** Check out works. `server.py` (Python standard library, no dependencies) serves the site and saves each order to `orders.jsonl` with a number like FS-1001. There is no payment, nothing is sent anywhere, and the page still says it is a demo. The server takes names and prices from `index.html`, never from the browser, and only accepts JSON, so another site can't post orders to it.
 - **Why:** the owner asked for a backend for the basket.
+- **Without the server** (opened as a file, or on GitHub Pages) the browser numbers the order itself, so the demo works on static hosting too. The owner chose this over hosting the API on a separate service.
 - **Rejected:** saving the basket only, Stripe test-mode checkout, and hosting it on Cloudflare, Netlify or Vercel. There is no hosting yet, so it runs locally for now.
 
 ## 2026-12-16: Artisan jar with colored lids (v5)

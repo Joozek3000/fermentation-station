@@ -196,24 +196,32 @@
     }
   }
 
-  /* ---------- check out: server.py saves a pretend order and sends back its number; nothing is charged or sent ---------- */
-  const NEEDS_SERVER = 'Check out needs the demo server: run py server.py, then open http://127.0.0.1:8137.';
+  /* ---------- check out: server.py saves a pretend order and sends back its number. Without it (the page opened as a file,
+     or static hosting such as GitHub Pages) the browser numbers the order itself. Either way nothing is charged or sent. ---------- */
+  const ORDERS_KEY = 'fs-demo-orders';
+  function localOrder(lines) {
+    let n = 0;
+    try {
+      n = Number(localStorage.getItem(ORDERS_KEY)) || 0;
+      localStorage.setItem(ORDERS_KEY, String(n + 1));
+    } catch (e) { /* private mode: every order is the first */ }
+    return { order: 'FS-' + (1001 + n), total: lines.reduce((sum, [, item]) => sum + item.qty * item.price, 0) };
+  }
   checkout.addEventListener('click', async () => {
     placing = true;
     render();
     done.textContent = 'Placing your order…';
-    let data;
+    const lines = Array.from(basket);
+    let data = null;
     try {
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: Array.from(basket, ([id, item]) => ({ id, qty: item.qty })) }),
+        body: JSON.stringify({ items: lines.map(([id, item]) => ({ id, qty: item.qty })) }),
       });
-      data = await res.json().catch(() => ({}));
-      if (!res.ok) data = { error: data.error || NEEDS_SERVER };
-    } catch (e) {
-      data = { error: NEEDS_SERVER };   /* opened from a file, or the server is not running */
-    }
+      data = await res.json();
+    } catch (e) { /* no server: a file, or a host that answers with an error page */ }
+    if (!data || (!data.order && !data.error)) data = localOrder(lines);
     placing = false;
     if (data.error) { done.textContent = data.error; render(); return; }
     basket.clear();
