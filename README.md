@@ -41,7 +41,7 @@ All motion switches off for visitors who ask their device for reduced motion, an
 - **Colors:** the `.f-kimchi` … `.f-kvas` classes at the top of `styles.css`. `--c` is the color, `--on` is the text color on it. The nav stripe colors (`body[data-flavor=…]`) repeat them.
 - **Workshops:** the four `.ticket` items in `index.html`. The next date is worked out from `data-nth` (1st to 4th Saturday).
 - **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`. `python brand/v5/web.py` makes all of them from the full-size photos.
-- **Link preview:** once the site has an address, change `og:image` in `index.html` to the full URL of `images/og-image.jpg`.
+- **Link preview:** `og:image` in `index.html` is the full URL of `images/og-image.jpg` on GitHub Pages (https://joozek3000.github.io/fermentation-station/). Change it if the site moves.
 
 ## Good to know
 

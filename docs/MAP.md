@@ -33,4 +33,4 @@ The basket is kept in `sessionStorage` for the browser tab. Check out posts the 
 - **Google Flow (Nano Banana 3):** makes the serving photos, through the owner's signed-in Chrome.
 - **Magnific:** made the other photos.
 - **GitHub:** `Joozek3000/fermentation-station` (private).
-- **Hosting:** none yet. `og:image` needs the full address once there is one. Static hosting such as GitHub Pages runs everything, with check out numbering orders in the browser. Orders are only collected where `server.py` (or a port of its one endpoint) runs.
+- **Hosting:** GitHub Pages from `main` at https://joozek3000.github.io/fermentation-station/ (`og:image` in `index.html` points there). `.nojekyll` stops GitHub running Jekyll, which would trip over the `{{…}}` placeholders in the docs. Static hosting such as GitHub Pages runs everything, with check out numbering orders in the browser. Orders are only collected where `server.py` (or a port of its one endpoint) runs.
