@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>It’s supposed to do that: campaign</title>
 <!-- Layers for ads.py, which adds the rings. ads.html?ad=kimchi&f=feed. Formats: feed 1080x1350, story 1080x1920, and three banners drawn larger than they ship:
      wide 1200x628 (ships 1200x628), mrec 900x750 (300x250) and leader 1456x180 (728x90).
+     poster is A2 with 3 mm bleed (426x600 mm), laid out at 1080x1521: the feed layout, centred, with the rings filling the extra height. ads.py draws it at 300 dpi.
      &mask=1 draws only the shapes the rings grow from: the words, the jar's cutout or the photo frame, the sign-off and the logo. &nojar=1 leaves the jar out and &onlyjar=1 draws only the jar, for the animated ads. -->
 <link href="https://fonts.googleapis.com/css2?family=Modak&family=Bagel+Fat+One&display=block" rel="stylesheet">
 <style>body{margin:0}svg{display:block}</style></head><body><main></main><script>
@@ -9,7 +10,7 @@ const PAL={kimchi:['#E5231B','#FF9EC4','#FFEBDD'],carrots:['#F55A00','#8ADAF9','
 const ADS={
  kimchi:{feed:{j:[560,905,1.02,-7],h:[[540,70,960,232,'middle']],p:[330,1262]},story:{j:[550,1000,.88,-7],h:[[540,265,960,232,'middle']],p:[540,1432]}},
  carrots:{feed:{j:[540,465,.9,11],h:[[540,880,960,225,'middle']],p:[540,1278]},story:{j:[540,655,.84,11],h:[[540,1048,960,225,'middle']],p:[540,1435]}},
- kombucha:{feed:{j:[775,640,1.12,14],h:[[60,110,520,245,'start']],p:[330,1262]},story:{j:[785,815,1.08,14],h:[[60,330,540,255,'start']],p:[330,1435]}},
+ kombucha:{feed:{j:[745,770,.9,12],h:[[60,110,520,245,'start']],p:[330,1262]},story:{j:[765,935,.92,12],h:[[60,330,540,255,'start']],p:[330,1435]}},
  kraut:{feed:{j:[540,835,.82,0],h:[[540,70,960,215,'middle']],p:[540,1275]},story:{j:[540,980,.86,0],h:[[540,265,960,215,'middle']],p:[540,1435]}},
  pickles:{feed:{j:[590,650,.86,9],h:[[540,60,960,225,'middle'],[60,1015,620,270,'start']],p:[760,1278]},story:{j:[560,800,.8,9],h:[[540,265,960,225,'middle'],[540,1165,700,270,'middle']],p:[540,1435]}},
  kvas:{feed:{j:[700,860,.98,-13],h:[[540,60,960,215,'middle']],p:[330,1262]},story:{j:[560,985,.86,-13],h:[[540,265,960,215,'middle']],p:[540,1435]}}};
@@ -36,6 +37,9 @@ const PHOTOS={
  'scene-kvas':{k:'kvas',src:'scenes/kvas.jpg',lines:['WEAR BLACK','NEXT TIME.']},
  'scene-fridge':{k:'night',src:'scenes/fridge.jpg',lines:['THEY TALK WHEN','YOU CLOSE IT.']},
  'scene-kimchi':{k:'kimchi',src:'scenes/kimchi.jpg',lines:['I WARNED','YOU.']}};
+/* Title cards for the reel: words only, in the night colors */
+const CARDS={'card-open':{k:'night',card:1,lines:['SIX JARS.','ALL OF THEM','ALIVE.']},'card-end':{k:'night',card:1,lines:['THE COUNTER','IS OPEN.']}};
+const CARD={h:[540,'c',900,260,'middle'],p:[540,1380,1],l:[465,1450]};
 /* Shared layouts: photo ads in feed and story, and every ad in the banner sizes.
    r: photo frame x, y, w, h.  v: jar centre x, y and height.  h: [x, top ('c' centres it), width, biggest size, anchor, lines to wrap to].  p: sign-off centre x, y, scale.  l: logo x, y (none: under the sign-off) */
 const FRAME={feed:{r:[130,190,820,1025],h:[540,30,1000,170,'middle'],p:[540,1268,1],l:[60,1236]},story:{r:[140,480,800,1000],h:[540,265,960,190,'middle'],p:[540,1480,1]}};
@@ -43,17 +47,17 @@ const BAN={
  wide:{v:[300,320,540],r:[70,54,416,520],h:[590,150,560,150,'start',2],p:[870,540,1],l:[1010,34]},
  mrec:{v:[205,410,590],r:[36,150,376,470],h:[445,150,430,120,'start',2],p:[620,655,.9],l:[445,34]},
  leader:{v:[72,90,156],r:[18,14,122,152],h:[175,'c',610,104,'start',1],p:[1010,90,.72],l:[1268,53]}};
-const SIZE={feed:[1080,1350],story:[1080,1920],wide:[1200,628],mrec:[900,750],leader:[1456,180]};
+const SIZE={feed:[1080,1350],story:[1080,1920],wide:[1200,628],mrec:[900,750],leader:[1456,180],poster:[1080,1521]};
 const q=new URLSearchParams(location.search),mask=q.get('mask');
 const cv=document.createElement('canvas').getContext('2d');
 function wrap(lines,n){if(lines.length===n)return lines;const w=lines.join(' ').split(' ');if(n<2||w.length<2)return [w.join(' ')];let best;
  for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(a.length,b.length)+(/[.,?!]$/.test(a)?0:6);if(!best||m<best[0])best=[m,a,b]}   // short lines, broken after punctuation if it can
  return best.slice(1)}
-function ad(name,f){const [W,H]=SIZE[f],ph=PHOTOS[name],k=ph?ph.k:name.replace(/-2$/,''),P=PAL[k],S='stroke-linejoin="round" vector-effect="non-scaling-stroke"';
- const jar=(o,x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-449 ${k==='kombucha'?-596:-585})"><image href="cutouts/${k}.png" width="896" height="1152" ${o}/></g>`;
+function ad(name,f){const [W,H]=SIZE[f],ph=PHOTOS[name]||CARDS[name],k=ph?ph.k:name.replace(/-2$/,''),P=PAL[k],S='stroke-linejoin="round" vector-effect="non-scaling-stroke"';
+ const jar=(o,x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-449 ${k==='kombucha'?-560:-585})"><image href="cutouts/${k}.png" width="896" height="1152" ${o}/></g>`;
  const frame=([x,y,w,h],src)=>{const rx=Math.round(w*.035);return src?`<clipPath id="fr"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath><image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#fr)"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`};
- const B=BAN[f]||(ph&&FRAME[f]),words=ph?ph.lines:LINES[name].flat();let vis,blocks,p,l;
- if(B){vis=m=>ph?frame(B.r,!m&&ph.src):jar(m?'style="filter:brightness(0)"':'',B.v[0],B.v[1],B.v[2]/(k==='kombucha'?966:899),ADS[k].feed.j[3]/2);
+ const B=ph&&ph.card?CARD:BAN[f]||(ph&&FRAME[f]),words=ph?ph.lines:LINES[name].flat();let vis,blocks,p,l;
+ if(B){vis=m=>ph?(ph.card?'':frame(B.r,!m&&ph.src)):jar(m?'style="filter:brightness(0)"':'',B.v[0],B.v[1],B.v[2]/(k==='kombucha'?949:899),ADS[k].feed.j[3]/2);
   blocks=[[B.h[5]?wrap(words,B.h[5]):words,...B.h.slice(0,5)]];p=B.p;l=B.l}
  else{const A=ADS[k][f];vis=m=>jar(m?'style="filter:brightness(0)"':'',...A.j);blocks=A.h.map((b,i)=>[LINES[name][i],...b]);p=[...A.p,1];l=f==='story'?null:LOGO[k]}
  let lines=[];for(const [ls,x,top,w,max,an] of blocks){cv.font='400 100px Modak';const fs=Math.min(max,...ls.map(t=>w*100/cv.measureText(t).width));
@@ -67,5 +71,7 @@ function ad(name,f){const [W,H]=SIZE[f],ph=PHOTOS[name],k=ph?ph.k:name.replace(/
  h+=`<text x="${px}" y="${py+13*ps}" text-anchor="middle" font-family="Bagel Fat One" font-size="${38*ps}" fill="${inv}">It’s supposed to do that.</text>`;
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${h}${logo(k,lx,ly,P)}</svg>`}
 function logo(k,x,y,P){const w=150,h=73;return `<rect x="${x-20}" y="${y-16}" width="${w+40}" height="${h+32}" rx="22" fill="${P[0]}"/><image href="../../images/logo-lockup.webp" x="${x}" y="${y}" width="${w}" height="${h}" style="filter:brightness(0)${k==='kraut'?'':' invert(1)'}"/>`}
-Promise.all(['400 100px Modak','400 100px "Bagel Fat One"'].map(f=>document.fonts.load(f))).then(()=>{document.body.innerHTML=ad(q.get('ad')||'kimchi',q.get('f')||'feed')});
+function poster(name){const [W,H]=SIZE.poster,dy=(H-SIZE.feed[1])/2;
+ return ad(name,'feed').replace(/^<svg[^>]*>/,`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${mask?`<rect width="${W}" height="${H}" fill="#fff"/>`:''}<g transform="translate(0 ${dy})">`).replace(/<\/svg>$/,'</g></svg>')}
+Promise.all(['400 100px Modak','400 100px "Bagel Fat One"'].map(f=>document.fonts.load(f))).then(()=>{const n=q.get('ad')||'kimchi',f=q.get('f')||'feed';document.body.innerHTML=f==='poster'?poster(n):ad(n,f)});
 </script></body></html>

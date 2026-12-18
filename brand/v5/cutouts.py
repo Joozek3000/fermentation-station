@@ -4,9 +4,10 @@
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-K = ['kimchi', 'carrots', 'kombucha', 'kraut', 'pickles', 'kvas']
-BOX = {'kombucha': (909, 1192, 1932)}          # centre x, centre y and height in the 1792 x 2304 cutout
-JAR = (898, 1169, 1798)
+K = ['kimchi', 'carrots', 'kraut', 'pickles', 'kvas', 'kombucha']
+JAR = (898, 1169, 1798)                        # centre x, centre y and height in the 1792 x 2304 cutout
+FOOT = JAR[1] + JAR[2] / 2                      # where every jar stands
+SCALE = []                                     # photo pixels per cutout pixel, jar by jar
 
 def cut(k):
     im = Image.open(f'brand/v5/photos/{k}.jpg').convert('RGB'); a = np.asarray(im, float); H, W, _ = a.shape
@@ -25,10 +26,11 @@ def cut(k):
     half = nd.grey_closing(nd.median_filter(half, 9), size=41) - 1.5   # close notches, pull the edge in to drop the backdrop fringe
     alpha = np.clip(half[:, None] - np.abs(np.arange(W) + .5 - axis) + .5, 0, 1) * (half[:, None] > 0)
     rows = np.flatnonzero(half > 0); t, b = rows[0], rows[-1] + 1
-    cx, cy, h = BOX.get(k, JAR); s = (b - t) / h                       # source pixels per cutout pixel
+    if k != 'kombucha': cx, cy, h = JAR; s = (b - t) / h; SCALE.append(s)   # each jar fills the jar box
+    else: s = np.mean(SCALE); h = (b - t) / s; cx, cy = JAR[0], FOOT - h / 2  # the bottle keeps its size next to them, on the same floor
     m = (s, 0, axis - cx * s, 0, s, (t + b) / 2 - cy * s)
     rgba = Image.fromarray(np.dstack([a, alpha * 255]).astype('uint8'), 'RGBA')
     rgba.transform((1792, 2304), Image.AFFINE, m, Image.BICUBIC).save(f'brand/v5/cutouts/{k}.png')
-    print(k, 'jar', int(b - t), 'x', int(2 * half.max()), 'px in the photo')
+    print(k, 'jar', int(b - t), 'x', int(2 * half.max()), 'px in the photo,', int(h), 'tall in the cutout')
 
-for k in K: cut(k)
+for k in K: cut(k)                              # kombucha last: it borrows the jars' scale

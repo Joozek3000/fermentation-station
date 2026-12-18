@@ -53,6 +53,30 @@ Newest first. One entry per call that someone might question later.
 - **Why:** Comfy Cloud was the first choice, but it refused to run jobs because the subscription is inactive. Flow works with the owner's existing Google membership.
 - **Rejected:** reactivating Comfy Cloud for this.
 
+## 2026-12-17: Prices in pounds
+
+- **Decision:** show every price in £, with the same numbers.
+- **Why:** the owner asked for it; the shop reads as British.
+- **Rejected:** converting the amounts.
+
+## 2026-12-17: Kombucha in a short bottle, in three flavors
+
+- **Decision:** a short, stubby bottle as tall as the jars, with its label at jar size, in Golden, Ginger lemon and Hibiscus. The three share one band with a flavor picker, not three bands.
+- **Why:** the tall bottle looked out of scale on the counter, and three more bands would make the page much longer for one product.
+- **Rejected:** keeping the tall bottle; a band per flavor.
+
+## 2026-12-17: The counter keeps its photos and its widening hover
+
+- **Decision:** the counter shows the jar photos and a hovered column widens, as before.
+- **Why:** the owner tried animated rings around the jars (WebGL) and a hover that only lifts the jar, and preferred the original. Widening the column is a layout animation, but measured smooth: about 6 ms frames and no long frames on the dev machine.
+- **Rejected:** the living rings and the lift-only hover.
+
+## 2026-12-17: Print files
+
+- **Decision:** A2 posters are CMYK PDFs converted with Windows' own SWOP profile (`RSWOP.icm`), with 3 mm bleed and the trim marked. The sticker sheet is an RGB vector PDF from Chrome, its cut lines on page 2.
+- **Why:** no FOGRA39 profile, which UK printers usually want, is on this machine, and Chrome can't write CMYK. A printer should convert with its own profile. The jar photos are about 125 dpi at A2; the type and rings are 300 dpi.
+- **Rejected:** upscaling the photos with Magnific (a paid service, not agreed for this).
+
 ## 2026-12-16: Keep the old version
 
 - **Decision:** keep `old/` and the unused `images/grain.png`.

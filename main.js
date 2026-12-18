@@ -2,7 +2,7 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const money = (n) => '$' + n;
+  const money = (n) => '£' + n;
   const root = document.documentElement;
   const body = document.body;
   const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,7 +54,7 @@
   glyph.addEventListener('load', () => paintFavicon(stripe()));
 
   function setFlavor(f) {
-    if (!FLAVORS[f] || body.dataset.flavor === f) return;
+    if (!(FLAVORS[f] || f === 'ginger' || f === 'hibiscus') || body.dataset.flavor === f) return;   /* the two kombucha flavors color the stripe but are not quiz results */
     body.dataset.flavor = f;
     const s = stripe();
     if (themeMeta && s.c) themeMeta.content = s.c;
@@ -398,6 +398,25 @@
     mascot.addEventListener('click', playMascot);
     if (matchMedia('(hover: hover)').matches) mascot.addEventListener('pointerenter', playMascot);
   }
+
+  /* ---------- kombucha flavors: the picker swaps the photo, the words, the color and which Add button shows ---------- */
+  const kBand = $('#kombucha'), picks = $$('[data-pick]');
+  const BAND_COLORS = ['f-kombucha', 'f-ginger', 'f-hibiscus'];
+  picks.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.pick, img = $('.band__photo img', kBand), base = f === 'kombucha' ? 'kombucha' : 'kombucha-' + f;
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    $$('[data-for]', kBand).forEach((b) => b.classList.toggle('is-on', b.dataset.for === f));
+    BAND_COLORS.forEach((c) => kBand.classList.toggle(c, c === 'f-' + f));
+    kBand.dataset.band = f;
+    setFlavor(f);
+    $('.band__pre', kBand).textContent = btn.dataset.pre;
+    $('.band__line', kBand).textContent = btn.dataset.line;
+    $('.band__good', kBand).lastChild.textContent = ' ' + btn.dataset.good;
+    img.srcset = [448, 896, 1344, 1792].map((w) => 'images/' + base + '-' + w + '.webp ' + w + 'w').join(', ');
+    img.src = 'images/' + base + '-896.webp';
+    img.alt = btn.dataset.alt;
+    if (canAnimate()) img.decode().catch(() => {}).then(() => img.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }));
+  }));
 
   /* ---------- reveals: only switched on here, so with scripting off or reduced motion everything is simply visible ---------- */
   if ('IntersectionObserver' in window && !reduceMq.matches) {

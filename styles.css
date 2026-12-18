@@ -25,6 +25,8 @@
 .f-kraut    { --c: #BFD130; --on: #1A0B10; }
 .f-pickles  { --c: #1F5C3A; --on: #FFFFFF; }
 .f-kvas    { --c: #7A1035; --on: #FFFFFF; }
+.f-ginger  { --c: #6A3BE0; --on: #FFFFFF; }   /* the kombucha flavors, after their labels */
+.f-hibiscus { --c: #C8106B; --on: #FFFFFF; }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -69,6 +71,8 @@ body[data-flavor="kombucha"] { --stripe: #F2B705; --stripe-on: var(--ink); }
 body[data-flavor="kraut"] { --stripe: #BFD130; --stripe-on: var(--ink); }
 body[data-flavor="pickles"] { --stripe: #1F5C3A; --stripe-on: #fff; }
 body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
+body[data-flavor="ginger"] { --stripe: #6A3BE0; --stripe-on: #fff; }
+body[data-flavor="hibiscus"] { --stripe: #C8106B; --stripe-on: #fff; }
 .top { position: sticky; top: 0; z-index: 50; background: var(--paper); }
 .nav { position: relative; display: flex; align-items: center; gap: 1rem; max-width: var(--wrap); min-height: var(--nav-h); margin-inline: auto; padding: 0.6rem var(--gut); }
 .nav__logo { margin-right: auto; display: inline-flex; }
@@ -95,6 +99,7 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .counter a { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; color: inherit; text-decoration: none; }
 .counter a:focus-visible { outline: 4px solid var(--on); outline-offset: -10px; }
 .counter img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+/* the living rings: main.js lays a canvas of rings and the cut-out jar over the photo, and the photo stays underneath as the fallback */
 .counter__tag { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.5rem; padding: 0.85rem 1rem 1rem; font-family: var(--display); text-transform: uppercase; }
 .counter__name { font-size: clamp(1.4rem, 2.3vw, 2.6rem); font-weight: 900; line-height: 0.95; }
 .counter__price { font-size: clamp(1.15rem, 1.5vw, 1.7rem); font-weight: 700; }
@@ -103,6 +108,8 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .band { --focus: var(--on); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(92svh, 62rem, 70vw); background: var(--c); color: var(--on); }
 .band__photo { position: relative; min-height: 22rem; overflow: hidden; }
 .band__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#kombucha .band__photo img { object-position: 50% 85%; }   /* these photos keep the lemon, ginger, hibiscus or napkin low: crop from the top */
+#kvas .band__photo img { object-position: 50% 78%; }
 .band--flip .band__photo { order: 2; }
 .band__body { display: grid; align-content: center; justify-items: start; gap: 1.25rem; min-width: 0; max-width: 52rem; padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem); }
 .band--flip .band__body { justify-self: end; }
@@ -111,6 +118,14 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
 .band__name { display: grid; font-size: clamp(3.5rem, 8vw, 8.75rem); line-height: 0.82; }
 .band__pre { display: block; font-size: 0.4em; font-weight: 700; line-height: 1; letter-spacing: 0.03em; }
 .band__line { max-width: 30ch; font-size: clamp(1.125rem, 0.6vw + 1rem, 1.4rem); line-height: 1.45; }
+
+/* the kombucha flavor picker; with scripting off it hides and all three Add buttons show */
+.flavors { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+html:not(.js) .flavors { display: none; }
+.flavor { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0 1rem 0 0.75rem; border: 3px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 1.15rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.flavor::before { content: ''; width: 1rem; height: 1rem; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 2px currentColor; }
+.flavor[aria-pressed="true"] { background: var(--on); color: var(--c); }
+.js .price [data-for]:not(.is-on) { display: none; }
 
 /* the price card, stuck on the band like a placard at the counter */
 .price { --focus: var(--ink); display: grid; justify-items: stretch; gap: 1rem; min-width: 17rem; margin-top: 0.75rem; padding: 1.25rem 1.5rem 1.5rem; border-radius: var(--radius); background: #fff; color: var(--ink); box-shadow: 10px 10px 0 rgb(26 11 16 / 0.3); rotate: -2deg; }
@@ -262,6 +277,10 @@ body[data-flavor="kvas"] { --stripe: #7A1035; --stripe-on: #fff; }
   /* price cards get stuck on as their band arrives; bars fill in, the longer waits last */
   .reveal .band .price { transition: rotate 0.7s var(--spring), translate 0.7s var(--ease), opacity 0.4s var(--ease); }
   .reveal .band:not(.is-in) .price { opacity: 0; translate: 0 28px; rotate: 6deg; }
+  /* each jar photo slides up and straightens as its band arrives; the zoom keeps the frame covered the whole way */
+  .reveal .band__photo img { transition: transform 1.1s var(--ease), opacity 0.6s var(--ease); }
+  .reveal .band:not(.is-in) .band__photo img { opacity: 0; transform: translateY(5%) rotate(-3deg) scale(1.2); }
+  .reveal .band--flip:not(.is-in) .band__photo img { transform: translateY(5%) rotate(3deg) scale(1.2); }
   .reveal .bars__fill { transition: transform 1s var(--ease); transition-delay: calc(var(--d) * 30ms); }
   .reveal .bars:not(.is-in) .bars__fill { transform: scaleX(0); }
 

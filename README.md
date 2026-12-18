@@ -10,6 +10,7 @@ A made-up online shop for fermented goods, laid out like a market counter: one d
 
 - **The counter (hero):** "Still bubbling." and six touching color columns, one jar each. Hover widens a column; clicking jumps to that ferment.
 - **One band per ferment:** a full-width band in the ferment's color with the photo, the name, how long it waits, what it is good with, and a white price card with Add to basket. The card wobbles when you add.
+- **Kombucha comes in three flavors:** Golden, Ginger lemon and Hibiscus. The buttons under its name swap the photo, the words, the color and the Add button. With scripting off, all three Add buttons show instead.
 - **The stripe under the nav** takes the color of the band you are looking at, and so do the basket count, the tab icon and the browser bar on phones.
 - **Packed by hand:** a photo of the jars being packed and a few lines about how.
 - **Waiting times:** thick bars in each ferment's color.
@@ -27,7 +28,7 @@ All motion switches off for visitors who ask their device for reduced motion, an
 | `index.html` | The page and all its words, prices, serving ideas and class details |
 | `styles.css` | All styling. The six colors are the `.f-*` classes at the top |
 | `main.js` | Basket, check out, quiz, color stripe and tab icon, workshop dates, menu, mascot, reveals |
-| `campaign.html` | The campaign page: every ad, the loops and the banners. Linked from the footer |
+| `campaign.html` | The campaign page: every ad, the loops, the 30-second reel, the ads out in the world, the posters and stickers, and the banners. Linked from the footer |
 | `server.py` | Serves the site and the demo order API (`POST /api/orders`). Python standard library only |
 | `test_server.py` | Checks the order API: `py test_server.py` |
 | `images/` | Photos, logo layers, favicon and `og-image.jpg` (the link preview) |
@@ -38,11 +39,11 @@ All motion switches off for visitors who ask their device for reduced motion, an
 
 ## Changing things
 
-- **Prices and products:** search `index.html`. Each Add button carries `data-name` and `data-price`, and `server.py` reads its prices from them too (restart it after a change).
+- **Prices and products:** search `index.html`. Prices are in pounds (`money()` in `main.js` writes the basket's). Each Add button carries `data-name` and `data-price`, and `server.py` reads its prices from them too (restart it after a change).
 - **Colors:** the `.f-kimchi` … `.f-kvas` classes at the top of `styles.css`. `--c` is the color, `--on` is the text color on it. The nav stripe colors (`body[data-flavor=…]`) repeat them.
 - **Workshops:** the four `.ticket` items in `index.html`. The next date is worked out from `data-nth` (1st to 4th Saturday).
-- **Campaign:** words and layouts are in `brand/v5/ads.html`. Run `py brand/v5/ads.py` (add `--motion` for the loops), then `py brand/v5/campaign.py` from the project root to refresh `campaign.html` and `images/campaign/`. Both need ffmpeg for the loops.
-- **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448.webp` and `-896.webp` (4:5), the counter, sampler and quiz use `hero-<name>-448.webp` and `-800.webp`. `python brand/v5/web.py` makes all of them from the full-size photos.
+- **Campaign:** words and layouts are in `brand/v5/ads.html`. Run `py brand/v5/ads.py` (add `--motion` for the loops, `--reel` for the 30-second reel, `--poster` for the A2 print PDFs), `py brand/v5/places.py` for the ads in the street and on a phone, and `py brand/v5/stickers.py` for the sticker sheet. Then `py brand/v5/campaign.py` from the project root refreshes `campaign.html` and `images/campaign/`. The loops and the reel need ffmpeg.
+- **Photos:** replace files in `images/` and keep the names. Bands use `<name>-448`, `-896`, `-1344` and `-1792.webp` (4:5; kombucha's other flavors are `kombucha-ginger-…` and `kombucha-hibiscus-…`), the counter, sampler and quiz use `hero-<name>-448`, `-800` and `-1200.webp`. `py brand/v5/web.py` makes all of them from the full-size photos.
 - **Link preview:** `og:image` in `index.html` is the full URL of `images/og-image.jpg` on GitHub Pages (https://joozek3000.github.io/fermentation-station/). Change it if the site moves.
 
 ## Good to know
